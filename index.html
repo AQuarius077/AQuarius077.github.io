@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исаев Нұрбек</title>
+<meta name="description" content="Исаев Нұрбек, компьютерлік инженерия магистранты">
+<meta name="theme-color" content="#0f1216">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Тёмный инженерный стиль: графит, янтарный акцент,
+   голубой только для данных и графиков
+   ========================================================= */
+:root{
+  --bg:#0f1216; --panel:#151a20; --panel2:#1b2129; --line:#262d36; --line2:#36404c;
+  --text:#e6e9ed; --mute:#8d97a5; --dim:#646e7c;
+  --amber:#e9a23b; --amber-soft:rgba(233,162,59,.12); --cyan:#5bc0cc; --ok:#5ab88d; --err:#e2654f;
+  --font:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 16.5px/1.62 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+/* --- навигация --- */
+.top{position:sticky;top:0;z-index:30;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;text-decoration:none;margin-right:auto}
+.mark i{width:9px;height:9px;border-radius:2px;background:var(--amber)}
+.links{display:flex;gap:24px;font-size:14.5px}
+.links a{color:var(--mute);text-decoration:none}
+.links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.lang button{font:500 12.5px var(--font);background:none;border:0;color:var(--mute);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px 0 var(--amber)}
+
+/* --- кнопки --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1 var(--font);padding:13px 20px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--text);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--mute)}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:#1a1209;font-weight:600}
+.btn-primary:hover{background:#f3b458;border-color:#f3b458}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.sm{padding:10px 14px;font-size:14px}
+
+/* =================== HERO =================== */
+.hero{padding:64px 0 88px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.role{color:var(--amber);font-weight:500;font-size:15px;margin-bottom:20px}
+h1{font:650 clamp(46px,6.3vw,90px)/.97 var(--font);letter-spacing:-.04em}
+h1 span{display:block}
+.lead{font-size:19px;line-height:1.55;color:#c4cad3;max-width:34ch;margin-top:26px}
+.uni{color:var(--mute);font-size:15px;margin-top:12px;max-width:42ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.presence{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:7px 14px 7px 12px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--text);font-weight:500}
+.presence i{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}
+.presence[data-on="1"] i{background:var(--ok);box-shadow:0 0 0 3px rgba(90,184,141,.18);animation:presPulse 2.4s ease-in-out infinite}
+.presence small{color:var(--mute);font-weight:400;font-size:13px}
+@keyframes presPulse{50%{box-shadow:0 0 0 6px rgba(90,184,141,0)}}
+@media (prefers-reduced-motion:reduce){.presence[data-on="1"] i{animation:none}}
+.btn.ping[disabled]{opacity:.6;cursor:default}
+
+/* рабочее место: 3D-персонаж и чат */
+.station{border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+  background:radial-gradient(90% 70% at 55% 18%,#202833 0%,#141920 62%,#11151a 100%)}
+.station-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.status{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:500}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(90,184,141,.16)}
+.station-bar .num{color:var(--mute)}
+.stage{position:relative;overflow:hidden}
+#avatar{overflow:hidden}
+#avatar{display:block;width:100%;height:auto;max-height:340px;margin:0 auto;cursor:pointer}
+.steam path{animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.chat{border-top:1px solid var(--line);background:rgba(13,16,20,.72)}
+.msgs{height:176px;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:90%;padding:9px 13px;border-radius:10px;font-size:14.5px;line-height:1.52;white-space:pre-line;overflow-wrap:anywhere}
+.msg.bot{background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:3px}
+.msg.me{background:var(--amber-soft);border:1px solid rgba(233,162,59,.32);align-self:flex-end;border-top-right-radius:3px}
+.msg .act{display:block;margin-top:9px;font:500 13px var(--font);color:var(--amber);background:none;border:1px solid rgba(233,162,59,.45);border-radius:6px;padding:6px 10px;cursor:pointer}
+.msg .act:hover{background:var(--amber-soft)}
+.typing{display:flex;gap:5px;align-items:center;min-height:38px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
+.sugg{display:flex;gap:8px;padding:2px 16px 12px;overflow-x:auto;scrollbar-width:none}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;font:500 13px var(--font);color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.sugg button:hover{border-color:var(--amber);color:var(--amber)}
+.ask{display:flex;gap:8px;padding:0 16px 12px}
+.ask input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:8px;color:var(--text);font:inherit;font-size:15px;padding:11px 13px}
+.ask input::placeholder{color:var(--dim)}
+.ask input:focus{outline:none;border-color:var(--amber)}
+.bot-note{font-size:12px;color:var(--dim);padding:0 16px 14px}
+
+/* =================== Секции: заголовок слева, содержание справа =================== */
+.sec{padding:104px 0;border-bottom:1px solid var(--line)}
+.sec-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px}
+.sec-grid > h2{position:sticky;top:96px;align-self:start}
+h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
+.intro{font-size:18px;color:#c4cad3;max-width:58ch;margin-bottom:36px}
+
+/* о себе */
+.statement{font-size:clamp(20px,2.1vw,25px);line-height:1.45;letter-spacing:-.01em;max-width:38ch;margin-bottom:44px}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts div{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13.5px;color:var(--mute);margin-bottom:3px}
+.facts dd{font-weight:500}
+.focus-h{font:600 17px var(--font);margin:52px 0 16px;color:var(--mute)}
+.focus{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.focus li{background:var(--bg);padding:22px 22px 24px}
+.focus b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}
+.focus span{color:var(--mute);font-size:15px}
+
+/* проекты */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;padding:36px 0;border-top:1px solid var(--line);align-items:center}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .kind{font-size:13.5px;color:var(--amber);font-weight:500;margin-bottom:10px}
+.proj h3{font:600 clamp(22px,2.3vw,28px)/1.2 var(--font);letter-spacing:-.02em;margin-bottom:12px}
+.proj p{color:#bcc3cd;max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+.tags li{font-size:12.5px;color:var(--mute);padding:4px 10px;border:1px solid var(--line2);border-radius:6px}
+.art{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+.art svg{display:block;width:100%;height:auto}
+
+/* игра */
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:-12px 0 26px;color:var(--mute);font-size:14.5px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend i{width:16px;height:12px;border-radius:3px;flex:none}
+.cabinet{position:relative;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#12171d}
+#game{display:block;width:100%;height:460px;cursor:crosshair}
+#game.playing{touch-action:none;cursor:none}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(15,18,22,.72)}
+#overlay h3{font:600 clamp(24px,2.6vw,32px) var(--font);letter-spacing:-.02em}
+#overlay p{max-width:36ch;color:#c4cad3}
+
+/* анонимное сообщение */
+.anon{max-width:720px;display:grid;gap:12px}
+.anon-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.anon-kinds button{font:500 13.5px var(--font);padding:7px 13px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.anon-kinds button[aria-pressed=true]{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.anon textarea,.anon input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:14px 16px}
+.anon textarea{resize:vertical;min-height:140px;line-height:1.55}
+.anon textarea:focus,.anon input:focus{outline:none;border-color:var(--amber)}
+.anon textarea::placeholder,.anon input::placeholder{color:var(--dim)}
+.anon-row{display:flex;gap:12px;align-items:center}
+.anon-row input{flex:1;font-size:15px;padding:11px 14px}
+.anon-count{font-size:13px;color:var(--dim);white-space:nowrap}
+.anon-count.warn{color:var(--amber)}
+.anon-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.anon-status{font-size:14.5px;color:var(--mute)}
+.anon-status.err{color:var(--err)}
+.hp,.sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.anon-done{max-width:720px;border:1px solid rgba(90,184,141,.45);background:rgba(90,184,141,.07);border-radius:12px;padding:26px 24px;display:grid;gap:16px;justify-items:start}
+.anon-ok{font-size:18px;font-weight:500}
+
+/* контакты и соцсети */
+.soc-ico{width:22px;height:22px;flex:none;fill:currentColor}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.socials a{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;color:var(--mute);transition:color .15s,border-color .15s,background .15s}
+.socials a:hover{color:var(--brand);border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.socials.sm{margin:0;gap:6px}
+.socials.sm a{width:34px;height:34px;border-color:transparent}
+.socials.sm .soc-ico{width:18px;height:18px}
+.soc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+.soc-card{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);text-decoration:none;transition:border-color .15s,background .15s}
+.soc-card .soc-ico{width:28px;height:28px;color:var(--brand)}
+.soc-card span{display:grid;min-width:0}
+.soc-card b{font-weight:600}
+.soc-card small{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soc-card em{margin-left:auto;font-style:normal;color:var(--dim)}
+.soc-card:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--panel))}
+.soc-card:hover em{color:var(--brand)}
+footer .foot{align-items:center}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+
+/* орнамент «қошқар мүйіз»: тонкая янтарная линия */
+.oyu{line-height:0;opacity:.55;padding-top:30px}
+.oyu svg{width:100%;height:auto;display:block}
+.oyu path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)}
+.oyu.in path{stroke-dashoffset:0}
+
+/* =================== Лаборатория =================== */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:500 15px var(--font);padding:12px 16px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mute);cursor:pointer}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--amber)}
+.panel{border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden}
+.panel-grid{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.ctl{padding:26px 24px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+.ctl h3{font:600 20px/1.25 var(--font);letter-spacing:-.01em}
+.ctl p{font-size:15px;color:var(--mute)}
+.ctl .small{font-size:13px;color:var(--dim)}
+fieldset{border:0;min-width:0}
+legend{font-weight:500;font-size:13.5px;margin-bottom:8px;color:#c4cad3}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 13px var(--font);padding:7px 11px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--text);cursor:pointer}
+.seg button:hover{border-color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.rng{display:grid;gap:8px}
+.rng-h{display:flex;justify-content:space-between;font-weight:500;font-size:13.5px;color:#c4cad3}
+.rng output{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--amber);height:24px}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px}
+.viz{background:#12161b;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.viz-cv{display:block;width:100%;height:370px;border-radius:8px;background:#0d1014;border:1px solid var(--line)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.readout div{border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0;background:var(--panel)}
+.readout span{display:block;font-size:12.5px;color:var(--mute)}
+.readout b{font:600 21px/1.25 var(--font);font-variant-numeric:tabular-nums}
+.verdict{font-weight:500;padding:11px 14px;border-radius:8px;border:1px solid var(--line);border-left:3px solid var(--mute);background:var(--panel)}
+.verdict.ok{border-left-color:var(--ok);background:rgba(90,184,141,.08)}
+.verdict.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.verdict.bad{border-left-color:var(--err);background:rgba(226,101,79,.09)}
+.verdict:empty{display:none}
+.note{font-size:13px;color:var(--dim)}
+.formula{font-weight:600;color:var(--mute);margin-right:6px}
+.services{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.services li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;background:var(--panel)}
+.chip{font:500 12.5px var(--font);font-style:normal;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.chip.good{color:var(--ok);border-color:rgba(90,184,141,.5)}
+.chip.ok{color:var(--amber);border-color:rgba(233,162,59,.5)}
+.chip.bad{color:var(--err);border-color:rgba(226,101,79,.55)}
+.cnn-viz{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.cnn-viz figure{display:grid;gap:8px;justify-items:center;min-width:0}
+.cnn-viz figcaption{font-size:13.5px;color:var(--mute)}
+canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:8px;display:block;touch-action:none;cursor:crosshair;background:#0d1014}
+.kgrid{display:grid;grid-template-columns:repeat(3,40px);gap:4px}
+.kgrid span{height:40px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:6px;font:600 12.5px var(--font);font-variant-numeric:tabular-nums}
+.kgrid span.on{outline:2px solid var(--amber);outline-offset:1px}
+
+/* =================== Плавающие кнопки, терминал, уведомление =================== */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.fab{position:fixed;z-index:40;bottom:18px;height:46px;min-width:46px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+  font:600 15px var(--mono);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.fab:hover{border-color:var(--mute)}
+.fab-term{right:18px}
+.fab-sound{left:18px}
+.fab-sound[aria-pressed=true]{color:var(--amber);border-color:rgba(233,162,59,.6)}
+.fab-ask{right:74px;display:flex;align-items:center;gap:9px;padding:0 15px;font:500 14px var(--font)}
+.fab-ask i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab .s-on,.fab[aria-pressed=true] .s-off{display:none}
+.fab[aria-pressed=true] .s-on{display:block}
+.term{position:fixed;z-index:70;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));height:min(62vh,520px);
+  display:flex;flex-direction:column;background:#0b0e12;color:#dfe3e8;border:1px solid var(--line2);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55);
+  overflow:hidden;font:14px/1.55 var(--mono)}
+.term-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.term-bar button{background:none;border:0;color:var(--text);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.term-out{flex:1;overflow:auto;padding:14px 16px;white-space:pre-wrap;word-break:break-word}
+.term-out a{color:var(--cyan)}
+.term-out .big{font:700 18px var(--mono);letter-spacing:.08em;color:var(--amber);margin-bottom:4px}
+.term-in{display:flex;gap:10px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--line)}
+.term-send{background:transparent;color:var(--amber);border:1px solid rgba(233,162,59,.5);border-radius:6px;font:600 14px var(--mono);padding:3px 10px;cursor:pointer}
+.term-in input{flex:1;background:none;border:0;color:inherit;font:inherit;outline:none;min-width:0}
+.ps1,.c1{color:var(--ok)} .c2{color:var(--amber)} .c3{color:var(--err)} .dim{color:var(--dim)}
+.toast{position:fixed;z-index:90;top:76px;left:50%;transform:translateX(-50%);background:var(--panel2);color:var(--text);font:500 14.5px var(--font);
+  padding:11px 18px;border-radius:10px;border:1px solid rgba(233,162,59,.6);box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+
+/* =================== Адаптивность =================== */
+@media (max-width:1020px){
+  .links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .sec-grid{grid-template-columns:1fr;gap:28px}
+  .sec-grid > h2{position:static}
+  .panel-grid{grid-template-columns:1fr}
+  .ctl{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 64px}
+  .sec{padding:76px 0}
+  .proj{grid-template-columns:1fr;gap:24px}
+  .art{max-width:360px}
+  .facts,.focus{grid-template-columns:1fr}
+  .msgs{height:200px}
+  .viz-cv{height:330px}
+  #game{height:400px}
+  .services{grid-template-columns:1fr}
+  .viz{padding:12px}
+  .readout b{font-size:16px}
+  .readout div{padding:8px 10px}
+  .cnn-viz{grid-template-columns:1fr 1fr}
+  .cnn-viz .kfig{grid-column:1 / -1;order:3}
+  .fab-ask span{display:none}
+  .soc-grid{grid-template-columns:1fr}
+  .fab-ask{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .oyu path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Menu">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i><span data-t="full"></span></a>
+    <div class="links">
+      <a href="#about" data-t="navAbout"></a>
+      <a href="#projects" data-t="navProj"></a>
+      <a href="#lab" data-t="navLab"></a>
+      <a href="#play" data-t="navGame"></a>
+      <a href="#anon" data-t="navAnon"></a>
+      <a href="#contact" class="needs-contact" data-t="navCont"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="role" data-t="role"></p>
+      <h1><span data-t="first"></span><span data-t="last"></span></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="uni" data-t="uni"></p>
+      <div class="presence" id="presence" role="status" data-on="0"><i></i><span id="presTxt"></span><small id="presHint"></small></div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects" data-t="ctaProj"></a>
+        <button class="btn" id="ctaAsk" data-t="ctaAsk"></button>
+        <button class="btn ping" id="pingBtn" type="button" data-t="ping"></button>
+      </div>
+      <div class="socials" aria-label="Social"></div>
+    </div>
+
+    <div class="station" id="station">
+      <div class="station-bar">
+        <span class="status"><i></i><span data-t="botName"></span></span>
+        <span class="num" id="clock"></span>
+      </div>
+      <div class="stage"><svg id="avatar" viewBox="18 34 444 248" role="img" data-ta="avatarAlt">
+          <defs>
+            <radialGradient id="avGlow"><stop offset="0" stop-color="#e9a23b" stop-opacity=".2"/><stop offset="1" stop-color="#e9a23b" stop-opacity="0"/></radialGradient>
+            <radialGradient id="avWarm" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
+            <linearGradient id="avLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ea7b1"/><stop offset="1" stop-color="#69727d"/></linearGradient>
+            <linearGradient id="avHood" x1="0" x2="1"><stop offset="0" stop-color="#36424f"/><stop offset=".55" stop-color="#2d3846"/><stop offset="1" stop-color="#232c37"/></linearGradient>
+            <clipPath id="avFaceClip"><ellipse cx="240" cy="124" rx="44" ry="50"/></clipPath>
+          </defs>
+          <ellipse cx="240" cy="200" rx="190" ry="130" fill="url(#avGlow)"/>
+
+          <!-- тело: худи, шея, наушники, руки за ноутбуком -->
+          <g id="avBody">
+            <path d="M198 186 Q240 166 282 186 Q240 200 198 186Z" fill="#232c37"/>
+            <rect x="227" y="158" width="26" height="30" rx="8" fill="#b9845f"/>
+            <path d="M150 258 C150 212 170 190 204 182 Q240 194 276 182 C310 190 330 212 330 258Z" fill="url(#avHood)"/>
+            <path d="M204 182 Q240 206 276 182" fill="none" stroke="#1d2530" stroke-width="3"/>
+            <g stroke="#d9dde3" stroke-width="2.5" stroke-linecap="round"><path d="M232 194 V224"/><path d="M248 194 V224"/></g>
+            <g fill="#d9dde3"><rect x="229.5" y="222" width="5" height="8" rx="2"/><rect x="245.5" y="222" width="5" height="8" rx="2"/></g>
+            <path d="M206 180 Q240 202 274 180" fill="none" stroke="#15181c" stroke-width="6" stroke-linecap="round"/>
+            <g><circle cx="204" cy="178" r="13" fill="#15181c"/><circle cx="204" cy="178" r="8.5" fill="none" stroke="#e9a23b" stroke-width="2"/>
+               <circle cx="276" cy="178" r="13" fill="#15181c"/><circle cx="276" cy="178" r="8.5" fill="none" stroke="#e9a23b" stroke-width="2"/></g>
+            <path id="avArmL" d="M170 202 C150 220 154 244 182 254" fill="none" stroke="#2f3b49" stroke-width="26" stroke-linecap="round"/>
+            <path id="avArmR" d="M310 202 C330 220 326 244 298 254" fill="none" stroke="#28323e" stroke-width="26" stroke-linecap="round"/>
+          </g>
+
+          <!-- голова -->
+          <g id="avHead">
+            <ellipse cx="196" cy="128" rx="8" ry="12" fill="#b9845f"/>
+            <ellipse cx="284" cy="128" rx="8" ry="12" fill="#b9845f"/>
+            <ellipse cx="240" cy="124" rx="44" ry="50" fill="#c99572"/>
+            <g clip-path="url(#avFaceClip)"><ellipse cx="240" cy="178" rx="60" ry="46" fill="url(#avWarm)"/></g>
+            <path d="M236 134 Q240 146 245 141" fill="none" stroke="#a8724f" stroke-width="2.5" stroke-linecap="round"/>
+            <path id="avSmile" d="M231 156 Q240 162 249 156" fill="none" stroke="#5a2b26" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse id="avMouth" cx="240" cy="158" rx="8" ry="1" fill="#5a2b26" opacity="0"/>
+            <!-- волосы с косой чёлкой -->
+            <path d="M193 120 C186 82 206 60 240 59 C276 59 296 80 288 120 C286 108 282 101 276 97 C266 104 250 101 240 94 C230 102 214 106 206 100 C200 104 196 110 193 120Z" fill="#1b1816"/>
+            <path d="M214 66 C220 54 236 50 246 54 C238 56 232 60 230 66Z M250 58 C262 50 278 56 282 66 C274 62 264 60 256 64Z" fill="#1b1816"/>
+            <rect x="193" y="108" width="6" height="18" rx="3" fill="#1b1816"/><rect x="281" y="108" width="6" height="18" rx="3" fill="#1b1816"/>
+            <g id="avBrows" fill="none" stroke="#1b1816" stroke-width="3.5" stroke-linecap="round"><path d="M210 107 Q221 102 232 106"/><path d="M248 106 Q259 102 270 107"/></g>
+            <g id="avEyeL"><ellipse class="ball" cx="221" cy="126" rx="4.6" ry="5.6" fill="#141414"/><circle cx="222.6" cy="124" r="1.3" fill="#fff" opacity=".8"/></g>
+            <g id="avEyeR"><ellipse class="ball" cx="259" cy="126" rx="4.6" ry="5.6" fill="#141414"/><circle cx="260.6" cy="124" r="1.3" fill="#fff" opacity=".8"/></g>
+            <g fill="rgba(159,210,255,.07)" stroke="#0e1013" stroke-width="3.5" stroke-linejoin="round">
+              <rect x="205" y="113" width="32" height="25" rx="8"/><rect x="243" y="113" width="32" height="25" rx="8"/>
+            </g>
+            <g fill="none" stroke="#0e1013" stroke-width="3" stroke-linecap="round"><path d="M237 123 Q240 119 243 123"/><path d="M205 121 L196 119"/><path d="M275 121 L284 119"/></g>
+            <path d="M210 117 L216 117" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M248 117 L254 117" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- стол -->
+          <rect x="0" y="252" width="480" height="12" fill="#2a3139"/>
+          <rect x="0" y="252" width="480" height="1.5" fill="#3d4651"/>
+          <rect x="0" y="264" width="480" height="56" fill="#191e24"/>
+
+          <!-- ноутбук: крышка повёрнута к зрителю -->
+          <rect x="156" y="249" width="168" height="7" rx="2.5" fill="#a3acb6"/>
+          <rect x="168" y="180" width="144" height="71" rx="7" fill="url(#avLid)"/>
+          <path d="M174 181.5 H306" stroke="#ffd7a0" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="240" cy="215" r="17" fill="#e9a23b" opacity=".14"/>
+          <circle cx="240" cy="215" r="8" fill="#e9a23b"/>
+
+          <!-- кружка с паром -->
+          <g>
+            <g class="steam" fill="none" stroke="#8d97a5" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+              <path d="M70 206 C65 198 75 194 70 186"/><path d="M81 208 C76 200 86 196 81 188"/>
+            </g>
+            <path d="M89 222 C102 222 102 242 89 242" fill="none" stroke="#d9dde3" stroke-width="4.5"/>
+            <rect x="61" y="212" width="30" height="40" rx="5" fill="#d9dde3"/>
+            <ellipse cx="76" cy="213.5" rx="13" ry="3" fill="#3b2416"/>
+          </g>
+
+          <!-- роутер с индикаторами -->
+          <g>
+            <g stroke="#1d2228" stroke-width="4" stroke-linecap="round"><path d="M384 238 L378 198"/><path d="M436 238 L442 198"/></g>
+            <rect x="370" y="236" width="80" height="17" rx="4" fill="#1d2228" stroke="#2e353e"/>
+            <circle class="led" cx="384" cy="244.5" r="2.6" fill="#e9a23b"/><circle class="led" cx="396" cy="244.5" r="2.6" fill="#5ab88d"/>
+            <circle class="led" cx="408" cy="244.5" r="2.6" fill="#5ab88d"/><circle class="led" cx="420" cy="244.5" r="2.6" fill="#5ab88d"/>
+          </g>
+
+          <!-- рука для приветствия (поверх ноутбука) -->
+          <g id="avWave" opacity="0">
+            <g id="avUp">
+              <path d="M312 202 L318 250" stroke="#28323e" stroke-width="26" stroke-linecap="round"/>
+              <g id="avFore">
+                <path d="M318 250 L292 260" stroke="#2f3b49" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="290" cy="261" r="11" fill="#c99572"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- «думает» -->
+          <g id="avDots" fill="#8d97a5" opacity="0"><circle cx="300" cy="78" r="3.5"/><circle cx="314" cy="64" r="5"/><circle cx="332" cy="48" r="7"/></g>
+        </svg></div>
+      <div class="chat">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="sugg" id="sugg"></div>
+        <form class="ask" id="askForm">
+          <input id="askIn" autocomplete="off" enterkeyhint="send" maxlength="200" data-tp="askPh" data-ta="askPh">
+          <button class="btn btn-primary sm" data-t="send"></button>
+        </form>
+        <p class="bot-note" data-t="botNote"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="about">
+    <div class="wrap sec-grid">
+      <h2 data-t="aboutH"></h2>
+      <div>
+        <p class="statement" data-t="about"></p>
+        <dl class="facts">
+          <div><dt data-t="fUni"></dt><dd data-t="fUniV"></dd></div>
+          <div><dt data-t="fFac"></dt><dd data-t="fFacV"></dd></div>
+          <div><dt data-t="fDep"></dt><dd data-t="fDepV"></dd></div>
+          <div><dt data-t="fLvl"></dt><dd data-t="fLvlV"></dd></div>
+        </dl>
+        <h3 class="focus-h" data-t="intH"></h3>
+        <ul class="focus">
+          <li><b data-t="i1"></b><span data-t="i1d"></span></li>
+          <li><b data-t="i2"></b><span data-t="i2d"></span></li>
+          <li><b data-t="i3"></b><span data-t="i3d"></span></li>
+          <li><b data-t="i4"></b><span data-t="i4d"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap sec-grid">
+      <h2 data-t="projH"></h2>
+      <div>
+        <article class="proj">
+          <div>
+            <p class="kind" data-t="i1"></p>
+            <h3 data-t="p1"></h3>
+            <p data-t="p1d"></p>
+            <ul class="tags"><li>Machine Learning</li><li>Computer Vision</li><li>Classification</li></ul>
+          </div>
+          <figure class="art" id="artWheat" aria-hidden="true"></figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <p class="kind" data-t="i2"></p>
+            <h3 data-t="p2"></h3>
+            <p data-t="p2d"></p>
+            <ul class="tags"><li>GNS3</li><li>FTTH</li><li>QoS</li><li>IPTV</li><li>VoIP</li></ul>
+          </div>
+          <figure class="art" aria-hidden="true">
+            <svg viewBox="0 0 440 300">
+              <g fill="none" stroke="#56616f" stroke-width="2.5" stroke-linecap="round">
+                <path id="f1" d="M96 150 H170 C230 150 250 62 300 62 H362"/>
+                <path id="f2" d="M96 150 H362"/>
+                <path id="f3" d="M96 150 H170 C230 150 250 238 300 238 H362"/>
+              </g>
+              <rect x="18" y="114" width="78" height="72" rx="8" fill="#1b2129" stroke="#8d97a5" stroke-width="1.5"/>
+              <text x="57" y="155" fill="#e6e9ed" font-family="Golos Text,sans-serif" font-weight="600" font-size="16" text-anchor="middle">OLT</text>
+              <path d="M160 134 L188 150 L160 166 Z" fill="#1b2129" stroke="#8d97a5" stroke-width="1.5" stroke-linejoin="round"/>
+              <g font-family="Golos Text,sans-serif" font-weight="600" font-size="13" fill="#e6e9ed">
+                <rect x="362" y="42" width="64" height="40" rx="7" fill="#1b2129" stroke="#8d97a5" stroke-width="1.5"/><text x="394" y="67" text-anchor="middle">IPTV</text>
+                <rect x="362" y="130" width="64" height="40" rx="7" fill="#1b2129" stroke="#8d97a5" stroke-width="1.5"/><text x="394" y="155" text-anchor="middle">VoIP</text>
+                <rect x="362" y="218" width="64" height="40" rx="7" fill="#1b2129" stroke="#8d97a5" stroke-width="1.5"/><text x="394" y="243" text-anchor="middle">DATA</text>
+              </g>
+              <g fill="#e9a23b">
+                <circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle>
+                <circle r="5"><animateMotion dur="1.7s" repeatCount="indefinite" begin=".4s"><mpath href="#f2"/></animateMotion></circle>
+                <circle r="5"><animateMotion dur="3s" repeatCount="indefinite" begin=".9s"><mpath href="#f3"/></animateMotion></circle>
+              </g>
+            </svg>
+          </figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <p class="kind" data-t="i3"></p>
+            <h3 data-t="p3"></h3>
+            <p data-t="p3d"></p>
+            <ul class="tags"><li>Information Security</li></ul>
+          </div>
+          <figure class="art" aria-hidden="true">
+            <svg viewBox="0 0 440 300">
+              <g stroke="#3a4450" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M30 80 H120 V44"/><path d="M30 230 H100 V270 H150"/><path d="M410 64 H320 V30"/>
+                <path d="M410 240 H330 V276"/><path d="M410 150 H344"/><path d="M30 150 H96"/>
+              </g>
+              <g fill="#56616f"><circle cx="120" cy="40" r="4"/><circle cx="154" cy="270" r="4"/><circle cx="320" cy="26" r="4"/><circle cx="330" cy="280" r="4"/></g>
+              <path d="M220 26 L326 64 V152 C326 216 282 258 220 282 C158 258 114 216 114 152 V64 Z" fill="#1b2129" stroke="#8d97a5" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="220" cy="128" r="32" fill="none" stroke="#e9a23b" stroke-width="2.5"/>
+              <path d="M206 150 L199 212 H241 L234 150" fill="none" stroke="#e9a23b" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="220" cy="128" r="9" fill="#e9a23b"/>
+            </svg>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lab">
+    <div class="wrap sec-grid">
+      <h2 data-t="labH"></h2>
+      <div>
+      <p class="intro" data-t="labP"></p>
+      <div class="tabs" role="tablist" aria-label="Lab">
+        <button role="tab" id="t-disp" aria-controls="tab-disp" aria-selected="true" data-t="tabDisp"></button>
+        <button role="tab" id="t-qos" aria-controls="tab-qos" aria-selected="false" tabindex="-1" data-t="tabQos"></button>
+        <button role="tab" id="t-cnn" aria-controls="tab-cnn" aria-selected="false" tabindex="-1" data-t="tabCnn"></button>
+      </div>
+
+      <!-- 1. Дисперсия -->
+      <div class="panel" id="tab-disp" role="tabpanel" aria-labelledby="t-disp">
+        <div class="panel-grid">
+          <div class="ctl">
+            <h3 data-t="dispH"></h3>
+            <p data-t="dispP"></p>
+            <fieldset><legend data-t="dSrc"></legend>
+              <div class="seg" data-name="src"><button data-v="led" aria-pressed="true">LED</button><button data-v="fp" data-t="dFP"></button><button data-v="dfb" data-t="dDFB"></button></div>
+            </fieldset>
+            <fieldset><legend data-t="dWl"></legend>
+              <div class="seg" data-name="wl"><button data-v="1310">1310 nm</button><button data-v="1550" aria-pressed="true">1550 nm</button></div>
+            </fieldset>
+            <label class="rng"><span class="rng-h"><span data-t="dLen"></span><output id="dLenV"></output></span>
+              <input type="range" id="dLen" min="0" max="100" step="1" value="20"></label>
+            <fieldset><legend data-t="dRate"></legend>
+              <div class="seg" data-name="rate"><button data-v="0.155">155 Mb/s</button><button data-v="1" aria-pressed="true">1 Gb/s</button><button data-v="2.5">2.5 Gb/s</button><button data-v="10">10 Gb/s</button></div>
+            </fieldset>
+          </div>
+          <div class="viz">
+            <canvas id="dispCv" class="viz-cv"></canvas>
+            <div class="readout">
+              <div><span data-t="dSpread"></span><b id="dSpread"></b></div>
+              <div><span data-t="dBit"></span><b id="dBit"></b></div>
+              <div><span data-t="dErr"></span><b id="dErr"></b></div>
+            </div>
+            <p class="verdict" id="dVerdict"></p>
+            <p class="note"><span class="formula">Δτ = D · L · Δλ</span> <span data-t="dNote"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. QoS -->
+      <div class="panel" id="tab-qos" role="tabpanel" aria-labelledby="t-qos" hidden>
+        <div class="panel-grid">
+          <div class="ctl">
+            <h3 data-t="qosH"></h3>
+            <p data-t="qosP"></p>
+            <button class="btn btn-primary" id="qosBtn" data-t="qosRun"></button>
+            <p class="small" data-t="qosNote"></p>
+          </div>
+          <div class="viz">
+            <canvas id="qosCv" class="viz-cv"></canvas>
+            <div class="readout">
+              <div><span data-t="qLat"></span><b id="qLat">—</b></div>
+              <div><span data-t="qJit"></span><b id="qJit">—</b></div>
+              <div><span data-t="qLoss"></span><b id="qLoss">—</b></div>
+            </div>
+            <ul class="services">
+              <li data-s="voip"><span data-t="sVoip"></span><i class="chip" data-t="stWait"></i></li>
+              <li data-s="iptv"><span data-t="sIptv"></span><i class="chip" data-t="stWait"></i></li>
+              <li data-s="call"><span data-t="sCall"></span><i class="chip" data-t="stWait"></i></li>
+              <li data-s="game"><span data-t="sGame"></span><i class="chip" data-t="stWait"></i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CNN -->
+      <div class="panel" id="tab-cnn" role="tabpanel" aria-labelledby="t-cnn" hidden>
+        <div class="panel-grid">
+          <div class="ctl">
+            <h3 data-t="cnnH"></h3>
+            <p data-t="cnnP"></p>
+            <fieldset><legend data-t="cTool"></legend>
+              <div class="seg" data-name="tool"><button data-v="brush" aria-pressed="true" data-t="cBrush"></button><button data-v="erase" data-t="cErase"></button></div>
+            </fieldset>
+            <fieldset><legend data-t="cFilter"></legend>
+              <div class="seg" data-name="kern"><button data-v="spot" aria-pressed="true" data-t="cSpot"></button><button data-v="edge" data-t="cEdge"></button></div>
+            </fieldset>
+            <div class="row-btns">
+              <button class="btn btn-primary" id="cnnRun" data-t="cRun"></button>
+              <button class="btn sm" id="cnnRand" data-t="cRand"></button>
+              <button class="btn sm" id="cnnClear" data-t="cClear"></button>
+            </div>
+          </div>
+          <div class="viz viz-light">
+            <div class="cnn-viz">
+              <figure><canvas id="cnnIn" class="sq"></canvas><figcaption data-t="cIn"></figcaption></figure>
+              <figure class="kfig"><div class="kgrid" id="kgrid"></div><figcaption data-t="cK"></figcaption></figure>
+              <figure><canvas id="cnnOut" class="sq"></canvas><figcaption data-t="cOut"></figcaption></figure>
+            </div>
+            <p class="verdict" id="cVerdict"></p>
+            <p class="note" data-t="cNote"></p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="play">
+    <div class="wrap sec-grid">
+      <h2 data-t="gameH"></h2>
+      <div>
+        <p class="intro" data-t="gameP"></p>
+        <ul class="legend">
+          <li><i style="background:linear-gradient(90deg,#e9a23b 33%,#5bc0cc 0 66%,#aeb8c5 0)"></i><span data-t="legPkt"></span></li>
+          <li><i style="background:#e2654f;border-radius:50%"></i><span data-t="legVirus"></span></li>
+          <li><i style="background:#e6e9ed;border-radius:50%"></i><span data-t="legLife"></span></li>
+        </ul>
+        <div class="cabinet">
+          <canvas id="game" aria-label="Mini game"></canvas>
+          <div id="overlay">
+            <h3 id="ovTitle" data-t="ready"></h3>
+            <p id="ovText" data-t="controls"></p>
+            <button class="btn btn-primary" id="gameBtn" data-t="start"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="anon">
+    <div class="wrap sec-grid">
+      <h2 data-t="anonH"></h2>
+      <div>
+        <p class="intro" data-t="anonP"></p>
+        <form class="anon" id="anonForm" novalidate>
+          <label class="sr" for="anonMsg" data-t="anonH"></label>
+          <textarea id="anonMsg" maxlength="1000" rows="5" data-tp="anonPhq"></textarea>
+          <div class="anon-row">
+            <input id="anonName" maxlength="40" autocomplete="off" data-tp="anonName" data-ta="anonName">
+            <span class="num anon-count" id="anonCount">0 / 1000</span>
+          </div>
+          <input class="hp" id="anonHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="anon-foot">
+            <button class="btn btn-primary" id="anonSend" data-t="anonSend"></button>
+            <p class="anon-status" id="anonStatus" role="status"></p>
+          </div>
+          <p class="note" data-t="anonNote"></p>
+        </form>
+        <div class="anon-done" id="anonDone" hidden>
+          <p class="anon-ok" data-t="anonOk"></p>
+          <button class="btn" id="anonAgain" data-t="anonAgain"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec needs-contact" id="contact">
+    <div class="wrap sec-grid">
+      <h2 data-t="contH"></h2>
+      <div>
+        <p class="intro" data-t="contP"></p>
+        <div id="contacts" class="soc-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="oyu" aria-hidden="true"></div></div>
+  <div class="wrap foot"><span>© <span id="year"></span> <span data-t="full"></span></span><div class="socials sm" aria-label="Social"></div><a href="#top" data-t="toTop"></a></div>
+</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<p class="toast" id="toast" role="status" hidden></p>
+<button class="fab fab-sound" id="soundBtn" aria-pressed="false" aria-label="Sound">
+  <svg class="s-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="s-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<button class="fab fab-ask" id="askFab" hidden><i></i><span data-t="askFab"></span></button>
+<button class="fab fab-term" id="termBtn" aria-label="Terminal" aria-haspopup="dialog">&gt;_</button>
+<div class="term" id="term" role="dialog" aria-label="Terminal" hidden>
+  <div class="term-bar"><span>guest@nurbek: ~</span><button id="termClose" aria-label="Close">×</button></div>
+  <div class="term-out" id="termOut" aria-live="polite"></div>
+  <form class="term-in" id="termForm"><span class="ps1">$</span><input id="termIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Command"><button type="submit" class="term-send" aria-label="Enter">↵</button></form>
+</div>
+
+<script>
+
+/* ================== КОНТАКТЫ: впишите свои между кавычками ==================
+   Пустые не показываются. Если все пустые, раздел контактов скрыт. */
+const CONTACTS = {
+  telegram: "+vxtzCg-OHRsyMDQy", // то, что идёт после t.me/
+  whatsapp: "issayev01",         // имя пользователя WhatsApp (или номер без +)
+  instagram:"issayev_07",        // имя пользователя без @
+  tiktok:   "non_ti_amo",        // имя пользователя без @
+  email:    "",                  // например: name@gmail.com
+  github:   "",                  // имя пользователя GitHub
+  linkedin: ""                   // часть ссылки после linkedin.com/in/
+};
+
+/* ================== ТЕКСТЫ на трёх языках ================== */
+const T = {
+kk:{full:"Исаев Нұрбек",first:"Нұрбек",last:"Исаев",
+role:"Компьютерлік инженерия магистранты",
+uni:"Қожа Ахмет Ясауи атындағы Халықаралық қазақ-түрік университеті",
+ctaProj:"Жобаларды қарау",ctaGame:"Ойын ойнау",hint:"Курсорды жылжытып, спектрді өзгертіңіз",
+navAbout:"Мен туралы",navProj:"Жобалар",navGame:"Ойын",navCont:"Байланыс",
+aboutH:"Мен туралы",
+about:"Компьютерлік инженерия бойынша магистратурада оқимын. Жасанды интеллект, талшықты-оптикалық желілер, бұлтты технологиялар және ақпараттық қауіпсіздік бойынша жобалар мен зерттеулер жасаймын.",
+fUni:"Оқу орны",fUniV:"Қожа Ахмет Ясауи атындағы ХҚТУ",fFac:"Факультет",fFacV:"Инженерия",fDep:"Кафедра",fDepV:"Компьютерлік инженерия",fLvl:"Деңгей",fLvlV:"Магистратура, 1-курс",
+intH:"Бағыттар",
+i1:"Машиналық оқыту",i1d:"Кескіндерді жіктеу, регрессия модельдері",
+i2:"Талшықты-оптикалық желілер",i2d:"FTTH, дисперсия, QoS",
+i3:"Ақпараттық қауіпсіздік",i3d:"Ақпараттық жүйелерді қорғау және басқару",
+i4:"Бұлтты технологиялар",i4d:"Бұлттық деректер базасының өнімділігі",
+projH:"Жобалар",
+p1:"Дәнді дақылдар ауруларын кескін бойынша анықтау",p1d:"Ауруларды анықтау және жіктеу әдістерін салыстырмалы зерттеу. Болашақ диссертациямның негізі.",
+p2:"FTTH желілеріндегі қызмет сапасы",p2d:"IPTV, VoIP және деректер қызметтерінің QoS көрсеткіштерін GNS3 ортасында модельдеу.",
+p3:"SecureAccess",p3d:"«Ақпараттық жүйелердің қауіпсіздігі мен басқару» пәні бойынша жоба.",
+det:"дақ табылды",
+gameH:"Желіні қорға",gameP:"Деректер пакеттерін ұстап, вирустардан қашыңыз. Әр 100 ұпай сайын жылдамдық артады.",
+controls:"Басқару: тышқан, саусақ немесе ← → пернелері. Жіберіп алған пакет бір өмір алады.",
+ready:"Дайынсыз ба?",start:"Бастау",again:"Қайта ойнау",over:"Ойын аяқталды",newBest:"Жаңа рекорд!",
+score:"Ұпай",best:"Рекорд",lvl:"Деңгей",
+legPkt:"IPTV, VoIP, DATA пакеті: +10 ұпай",legVirus:"Вирус: −1 өмір",legLife:"Жүрек: +1 өмір",
+contH:"Хабарласу",contP:"Жоба, зерттеу немесе сұрақ бойынша жазыңыз.",toTop:"Жоғарыға"},
+ru:{full:"Исаев Нурбек",first:"Нурбек",last:"Исаев",
+role:"Магистрант по компьютерной инженерии",
+uni:"Международный казахско-турецкий университет имени Ходжи Ахмеда Ясави",
+ctaProj:"Смотреть проекты",ctaGame:"Сыграть",hint:"Двигайте курсор, чтобы изменить спектр",
+navAbout:"Обо мне",navProj:"Проекты",navGame:"Игра",navCont:"Контакты",
+aboutH:"Обо мне",
+about:"Учусь в магистратуре по компьютерной инженерии. Делаю проекты и исследования по искусственному интеллекту, волоконно-оптическим сетям, облачным технологиям и информационной безопасности.",
+fUni:"Вуз",fUniV:"МКТУ имени Ходжи Ахмеда Ясави",fFac:"Факультет",fFacV:"Инженерный",fDep:"Кафедра",fDepV:"Компьютерная инженерия",fLvl:"Уровень",fLvlV:"Магистратура, 1 курс",
+intH:"Направления",
+i1:"Машинное обучение",i1d:"Классификация изображений, регрессионные модели",
+i2:"Волоконно-оптические сети",i2d:"FTTH, дисперсия, QoS",
+i3:"Информационная безопасность",i3d:"Защита и управление информационными системами",
+i4:"Облачные технологии",i4d:"Производительность облачных баз данных",
+projH:"Проекты",
+p1:"Распознавание болезней зерновых по изображениям",p1d:"Сравнительное исследование методов обнаружения и классификации болезней. Основа моей будущей диссертации.",
+p2:"Качество сервисов в сетях FTTH",p2d:"Моделирование показателей QoS для IPTV, VoIP и передачи данных в GNS3.",
+p3:"SecureAccess",p3d:"Проект по дисциплине «Безопасность и управление информационными системами».",
+det:"найдено пятно",
+gameH:"Защити сеть",gameP:"Ловите пакеты данных и уворачивайтесь от вирусов. Каждые 100 очков скорость растёт.",
+controls:"Управление: мышь, палец или клавиши ← →. Пропущенный пакет стоит одной жизни.",
+ready:"Готовы?",start:"Начать",again:"Играть снова",over:"Игра окончена",newBest:"Новый рекорд!",
+score:"Очки",best:"Рекорд",lvl:"Уровень",
+legPkt:"Пакет IPTV, VoIP, DATA: +10 очков",legVirus:"Вирус: −1 жизнь",legLife:"Сердце: +1 жизнь",
+contH:"Связаться",contP:"Пишите по поводу проекта, исследования или с вопросом.",toTop:"Наверх"},
+en:{full:"Nurbek Issayev",first:"Nurbek",last:"Issayev",
+role:"Master’s student in Computer Engineering",
+uni:"Khoja Akhmet Yassawi International Kazakh-Turkish University",
+ctaProj:"See projects",ctaGame:"Play the game",hint:"Move the cursor to bend the spectrum",
+navAbout:"About",navProj:"Projects",navGame:"Game",navCont:"Contact",
+aboutH:"About me",
+about:"I’m doing a Master’s in Computer Engineering. I work on projects and research in artificial intelligence, fiber-optic networks, cloud technologies and information security.",
+fUni:"University",fUniV:"Khoja Akhmet Yassawi University",fFac:"Faculty",fFacV:"Engineering",fDep:"Department",fDepV:"Computer Engineering",fLvl:"Level",fLvlV:"Master’s, year 1",
+intH:"What I work on",
+i1:"Machine learning",i1d:"Image classification, regression models",
+i2:"Fiber-optic networks",i2d:"FTTH, dispersion, QoS",
+i3:"Information security",i3d:"Protecting and managing information systems",
+i4:"Cloud technologies",i4d:"Cloud database performance",
+projH:"Projects",
+p1:"Detecting cereal crop diseases from images",p1d:"A comparative study of methods for detecting and classifying crop diseases. The basis of my future dissertation.",
+p2:"Service quality in FTTH networks",p2d:"Modelling QoS for IPTV, VoIP and data services in GNS3.",
+p3:"SecureAccess",p3d:"A project for the course on information systems security and management.",
+det:"spot found",
+gameH:"Defend the network",gameP:"Catch the data packets and dodge the viruses. The pace picks up every 100 points.",
+controls:"Use the mouse, your finger or the ← → keys. A missed packet costs one life.",
+ready:"Ready?",start:"Start",again:"Play again",over:"Game over",newBest:"New record!",
+score:"Score",best:"Best",lvl:"Level",
+legPkt:"IPTV, VoIP or DATA packet: +10 points",legVirus:"Virus: −1 life",legLife:"Heart: +1 life",
+contH:"Get in touch",contP:"Write to me about a project, research or any question.",toTop:"Back to top"}
+};
+
+/* тексты нового героя и бота */
+Object.assign(T.kk,{lead:"Машиналық оқыту, талшықты-оптикалық желілер және ақпараттық қауіпсіздік бойынша зерттеулер мен жобалар.",
+  ctaAsk:"Маған сұрақ қойыңыз",botName:"Нұрбек-бот",send:"Жіберу",askPh:"Сұрағыңызды жазыңыз…",askFab:"Сұрақ қою",
+  botNote:"Бұл дайын жауаптар базасымен жұмыс істейтін бот. Жеке деректеріңізді жазбаңыз.",avatarAlt:"Ноутбук алдында отырған айтишник кейіпкері"});
+Object.assign(T.ru,{lead:"Исследования и проекты в машинном обучении, волоконно-оптических сетях и информационной безопасности.",
+  ctaAsk:"Задать мне вопрос",botName:"Нурбек-бот",send:"Отправить",askPh:"Напишите вопрос…",askFab:"Спросить",
+  botNote:"Это бот с базой готовых ответов. Не пишите сюда личные данные.",avatarAlt:"Персонаж-айтишник за ноутбуком"});
+Object.assign(T.en,{lead:"Research and projects in machine learning, fiber-optic networks and information security.",
+  ctaAsk:"Ask me a question",botName:"Nurbek bot",send:"Send",askPh:"Type your question…",askFab:"Ask",
+  botNote:"This bot answers from a set of prepared replies. Please don’t share personal data here.",avatarAlt:"An IT character sitting at a laptop"});
+
+function setLang(l){
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => { if (T[l][e.dataset.t] !== undefined) e.textContent = T[l][e.dataset.t]; });
+  document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = T[l][e.dataset.tp] || "");
+  document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", T[l][e.dataset.ta] || ""));
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  document.title = T[l].full;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  document.dispatchEvent(new Event("langchange"));
+}
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+/* контакты */
+/* эмблемы соцсетей: открытый набор Simple Icons (лицензия CC0) */
+const ICONS = {
+  telegram:"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
+  whatsapp:"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z",
+  instagram:"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+  tiktok:"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+  email:"M2 5h20v14H2zM2 6l10 7 10-7", github:"M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z", linkedin:"M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v2c.6-1.1 2-2.2 4-2.2 4 0 4 2.7 4 6.2v6h-4v-5.4c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21h-4z"
+};
+const BRAND = {telegram:"#26a5e4", whatsapp:"#25d366", instagram:"#e4405f", tiktok:"#ffffff", email:"#e9a23b", github:"#ffffff", linkedin:"#0a66c2"};
+const LINKS = {telegram:["Telegram","https://t.me/"], whatsapp:["WhatsApp","https://wa.me/"], instagram:["Instagram","https://instagram.com/"],
+               tiktok:["TikTok","https://www.tiktok.com/@"], email:["Email","mailto:"], github:["GitHub","https://github.com/"], linkedin:["LinkedIn","https://linkedin.com/in/"]};
+const HANDLE = (k, v) => k === "email" ? v : k === "telegram" && v.startsWith("+") ? "t.me/" + v : "@" + v;
+const icon = k => `<svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"${["email","linkedin"].includes(k) && k === "email" ? ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"' : ""}/></svg>`;
+const box = document.getElementById("contacts");
+const SOC = Object.entries(CONTACTS).filter(([, v]) => v);
+SOC.forEach(([k, v]) => {
+  const href = LINKS[k][1] + v, ext = k !== "email" ? ' target="_blank" rel="noopener"' : "";
+  box.insertAdjacentHTML("beforeend", `<a class="soc-card" href="${href}"${ext} style="--brand:${BRAND[k]}">${icon(k)}<span><b>${LINKS[k][0]}</b><small>${HANDLE(k, v)}</small></span><em aria-hidden="true">↗</em></a>`);
+  document.querySelectorAll(".socials").forEach(row => row.insertAdjacentHTML("beforeend", `<a href="${href}"${ext} style="--brand:${BRAND[k]}" aria-label="${LINKS[k][0]}: ${HANDLE(k, v)}" title="${LINKS[k][0]}">${icon(k)}</a>`));
+});
+if (!box.children.length) document.querySelectorAll(".needs-contact").forEach(e => e.hidden = true);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (REDUCE) document.querySelectorAll("animateMotion").forEach(a => a.remove());
+
+/* пиксельный колос пшеницы: «изображение» для классификатора */
+(() => {
+  const px = 10, ink = "#8d97a5", amb = "#e9a23b";
+  let s = `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<path d="M200 430 C198 360 202 260 200 120" stroke="${ink}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  const shape = [[1],[0,1,2],[0,1,2],[0,1,2],[1]];
+  function grain(cx, cy, ang, sick){
+    let g = `<g transform="translate(${cx} ${cy}) rotate(${ang})">`;
+    shape.forEach((row, r) => row.forEach(c => {
+      const fill = sick ? ((r + c) % 2 ? amb : "#a8742b") : ink;
+      g += `<rect x="${(c - 1) * px - px/2 + 1}" y="${(r - 2.5) * px + 1}" width="${px - 2}" height="${px - 2}" fill="${fill}"/>`;
+    }));
+    return g + `</g>`;
+  }
+  const awn = (x, y, dx) => `<path d="M${x} ${y} L${x + dx} ${y - 92}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+  let sick;
+  for (let k = 0; k < 7; k++) {
+    const y = 360 - k * 38, off = 21 - k * .8;
+    s += grain(200 - off, y, -24, false);
+    const isSick = k === 3;
+    s += grain(200 + off, y - 17, 24, isSick);
+    if (isSick) sick = [200 + off, y - 17];
+    if (k >= 4) { s += awn(200 - off - 8, y - 24, -26); s += awn(200 + off + 8, y - 41, 26); }
+  }
+  s += grain(200, 96, 0, false) + awn(200, 72, 0);
+  const [x, y] = sick;
+  s += `<rect x="${x - 30}" y="${y - 36}" width="60" height="72" fill="none" stroke="${amb}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  s += `<path d="M${x + 30} ${y - 10} H${x + 58}" stroke="${amb}" stroke-width="2.5"/>`;
+  s += `<rect x="${x + 58}" y="${y - 26}" width="140" height="32" rx="4" fill="${amb}"/>`;
+  s += `<text x="${x + 70}" y="${y - 5}" fill="#1a1209" font-family="Golos Text,sans-serif" font-weight="600" font-size="14" data-t="det"></text>`;
+  document.getElementById("artWheat").innerHTML = s + `</svg>`;
+})();
+
+let saved; try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(T[saved] ? saved : "kk");
+
+</script>
+
+<script>
+/* =====================================================================
+   АНОНИМНЫЕ СООБЩЕНИЯ через Google Формы
+   Вставьте сюда «предзаполненную» ссылку формы, где в поле сообщения
+   написано MSG, а в поле имени NAME (см. инструкцию). Пусто = выключено.
+   ===================================================================== */
+const ANON_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSetyns_-GKSyjzXpiQAwQYsvwQ64iO4V-hC-Ah2SZKnOs8T4g/viewform?usp=pp_url&entry.1933751591=MSG";
+
+Object.assign(T.kk,{navAnon:"Жасырын хат",anonH:"Жасырын хат",
+  anonP:"Маған кез келген нәрсені жазыңыз: сұрақ, пікір, ұсыныс немесе жай сәлем. Атыңызды жазбасаңыз, кім жазғанын білмеймін.",
+  anonKind:"Хабарлама түрі",anonQ1:"Сұрақ",anonQ2:"Пікір",anonQ3:"Ұсыныс",
+  anonPhq:"Маған кез келген нәрсені жазыңыз…",anonPhf:"Сайт, жоба немесе мен туралы пікіріңіз…",anonPhi:"Бірге не істей аламыз немесе нені жақсартуға болады…",
+  anonName:"Атыңыз (міндетті емес)",anonSend:"Жасырын жіберу",anonSending:"Жіберілуде…",
+  presOn:"Қазір желідемін",presOff:"Қазір желіде емеспін",presHint:"Әдетте {a}:00–{b}:00 (Қызылорда уақыты)",ping:"🔔 Нұрбекті шақыру",pingOk:"Шақыру жіберілді. Нұрбек көргенде жауап береді.",pingWait:"Қайта шақыру үшін {s} сек. күтіңіз.",pingErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",anonOk:"Жіберілді! Рахмет, міндетті түрде оқимын.",anonAgain:"Тағы жазу",
+  anonErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",anonEmpty:"Алдымен хабарлама жазыңыз.",
+  anonOff:"Хабарламалар әлі қосылмаған, жақында іске қосылады.",anonWait:"Келесі хабарламаны {s} секундтан кейін жібере аласыз.",
+  anonNote:"Хабарлама маған Telegram-бот арқылы жеткізіледі. Сайт маған сіздің аккаунтыңызды, телефоныңызды немесе IP-мекенжайыңызды көрсетпейді. Жеке деректеріңізді жазбаңыз."});
+Object.assign(T.ru,{navAnon:"Анонимно",anonH:"Анонимное сообщение",
+  anonP:"Напишите мне что угодно: вопрос, отзыв, предложение или просто привет. Если не укажете имя, я не узнаю, кто написал.",
+  anonKind:"Тип сообщения",anonQ1:"Вопрос",anonQ2:"Отзыв",anonQ3:"Предложение",
+  anonPhq:"Напишите мне что угодно…",anonPhf:"Что думаете о сайте, проектах или обо мне…",anonPhi:"Что можем сделать вместе или что улучшить…",
+  anonName:"Ваше имя (необязательно)",anonSend:"Отправить анонимно",anonSending:"Отправляю…",
+  presOn:"Сейчас онлайн",presOff:"Сейчас не в сети",presHint:"Обычно {a}:00–{b}:00 (время Кызылорды)",ping:"🔔 Позвать Нурбека",pingOk:"Вызов отправлен. Нурбек ответит, как только увидит.",pingWait:"Повторно позвать можно через {s} с.",pingErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",anonOk:"Отправлено! Спасибо, обязательно прочитаю.",anonAgain:"Написать ещё",
+  anonErr:"Не отправилось. Проверьте интернет и попробуйте снова.",anonEmpty:"Сначала напишите сообщение.",
+  anonOff:"Приём сообщений ещё не подключён, скоро заработает.",anonWait:"Следующее сообщение можно отправить через {s} с.",
+  anonNote:"Сообщение приходит мне через Telegram-бота. Сайт не показывает мне ваш аккаунт, телефон или IP-адрес. Не пишите личные данные."});
+Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
+  anonP:"Write me anything: a question, feedback, an idea or just hello. If you leave your name out, I won’t know who wrote it.",
+  anonKind:"Message type",anonQ1:"Question",anonQ2:"Feedback",anonQ3:"Idea",
+  anonPhq:"Write me anything…",anonPhf:"What you think about the site, my projects or me…",anonPhi:"What we could do together or what to improve…",
+  anonName:"Your name (optional)",anonSend:"Send anonymously",anonSending:"Sending…",
+  presOn:"Online now",presOff:"Offline right now",presHint:"Usually {a}:00–{b}:00 (Kyzylorda time)",ping:"🔔 Call Nurbek",pingOk:"Call sent. Nurbek will reply as soon as he sees it.",pingWait:"You can call again in {s} s.",pingErr:"Not sent. Check your connection and try again.",anonOk:"Sent! Thank you, I’ll be sure to read it.",anonAgain:"Write another",
+  anonErr:"It didn’t send. Check your connection and try again.",anonEmpty:"Write a message first.",
+  anonOff:"Messages aren’t switched on yet; they will be soon.",anonWait:"You can send another message in {s} s.",
+  anonNote:"Messages reach me through a Telegram bot. The site doesn’t show me your account, phone or IP address. Please don’t include personal data."});
+
+(() => {
+  const form = document.getElementById("anonForm"), msg = document.getElementById("anonMsg"), name = document.getElementById("anonName");
+  const hp = document.getElementById("anonHp"), send = document.getElementById("anonSend"), status = document.getElementById("anonStatus");
+  const count = document.getElementById("anonCount"), done = document.getElementById("anonDone");
+  const L = () => T[document.documentElement.lang] || T.kk;
+  // разбор ссылки формы: адрес отправки и номера полей
+  let target = null;
+  try { if (ANON_FORM) { const u = new URL(ANON_FORM), p = u.searchParams; const e = {};
+    p.forEach((v, k) => { if (k.startsWith("entry.")) { if (/^msg$/i.test(v)) e.msg = k; else if (/^name$/i.test(v)) e.name = k; } });
+    if (e.msg) target = {url:u.origin + u.pathname.replace(/\/viewform.*$/, "/formResponse"), ...e}; } } catch (err) {}
+  /* Telegram: адрес вашего Cloudflare Worker (см. SETUP-TELEGRAM.md). Пусто = временно через Google Форму */
+  const NOTIFY = "https://nurbek-notify.nurbektema1.workers.dev";
+  const deliver = async (text, type) => {
+    if (NOTIFY) {
+      try {
+        const r = await fetch(NOTIFY.replace(/\/$/, "") + "/send", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({text, type})});
+        if (r.ok) return;
+        console.warn("Telegram worker answered", r.status);
+      } catch (x) { console.warn("Telegram worker failed:", x && x.message); }
+      /* Telegram не ответил: запасной путь через Google Форму */
+    }
+    if (!target) throw new Error("off");
+    const b = new URLSearchParams(); b.append(target.msg, text); return postForm(b);
+  };
+  const postForm = body => new Promise((ok, fail) => {
+        const fr = document.createElement("iframe"); fr.name = "anonFrame" + Date.now(); fr.hidden = true;
+        const f = document.createElement("form"); f.method = "POST"; f.action = target.url; f.target = fr.name; f.hidden = true;
+        body.forEach((v, k) => { const i = document.createElement("textarea"); i.name = k; i.value = v; f.appendChild(i); });
+        let n = 0; fr.addEventListener("load", () => { if (++n >= 2) { ok(); setTimeout(() => { fr.remove(); f.remove(); }, 3000); } });
+        document.body.append(fr, f); setTimeout(() => f.submit(), 50); setTimeout(ok, 5000);
+  });
+  const KIND = {q:"anonQ1", f:"anonQ2", i:"anonQ3"};
+  const upd = () => { const n = msg.value.length; count.textContent = n + " / 1000"; count.classList.toggle("warn", n > 900); };
+  msg.addEventListener("input", upd);
+  const say = (key, err, o) => { status.textContent = key ? L()[key].replace("{s}", o || "") : ""; status.classList.toggle("err", !!err); };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = msg.value.trim();
+    if (!text) { say("anonEmpty", true); msg.focus(); return; }
+    if (hp.value) return;                                     // бот-спамер заполнил скрытое поле
+    let lastSent = 0; try { lastSent = +localStorage.getItem("anonLast") || 0; } catch (x) {}
+    const wait = Math.ceil((lastSent + 30000 - Date.now()) / 1000);
+    if (wait > 0) { say("anonWait", true, wait); return; }
+    if (!target && !NOTIFY) { say("anonOff", true); return; }
+    send.disabled = true; send.textContent = L().anonSending; say("");
+    const who = name.value.trim();
+    try {
+      await deliver(text + (who ? "\n— " + who : ""), "msg");
+      try { localStorage.setItem("anonLast", Date.now()); } catch (x) {}
+      msg.value = ""; name.value = ""; upd(); form.hidden = true; done.hidden = false;
+      window.SFX && SFX.play("life");
+    } catch (err) { say("anonErr", true); }
+    finally { send.disabled = false; send.textContent = L().anonSend; }
+  });
+  /* --- присутствие: онлайн/офлайн по расписанию (или вручную) --- */
+  const PRESENCE = { mode:"auto", tz:"Asia/Qyzylorda", from:9, to:23 };   // mode: "auto" | "online" | "offline"
+  const pres = document.getElementById("presence"), presTxt = document.getElementById("presTxt"), presHint = document.getElementById("presHint");
+  const isOnline = () => {
+    if (remote !== null) return remote;
+    if (PRESENCE.mode === "online") return true; if (PRESENCE.mode === "offline") return false;
+    let h; try { h = +new Intl.DateTimeFormat("en-GB", {timeZone:PRESENCE.tz, hour:"2-digit", hour12:false}).format(new Date()) % 24; } catch (x) { h = (new Date().getUTCHours() + 5) % 24; }
+    return h >= PRESENCE.from && h < PRESENCE.to;
+  };
+  const drawPresence = () => { const on = isOnline();
+    pres.dataset.on = on ? "1" : "0"; presTxt.textContent = L()[on ? "presOn" : "presOff"];
+    presHint.textContent = PRESENCE.mode === "auto" && remote === null ? "· " + L().presHint.replace("{a}", String(PRESENCE.from).padStart(2, "0")).replace("{b}", PRESENCE.to) : ""; };
+  let remote = null;   // true/false из Telegram-команд /online /offline; null = по расписанию
+  const pull = async () => { if (!NOTIFY) return; try { const r = await fetch(NOTIFY.replace(/\/$/, "") + "/status"); const j = await r.json(); remote = typeof j.online === "boolean" ? j.online : null; } catch (x) {} drawPresence(); };
+  drawPresence(); pull(); setInterval(() => { drawPresence(); pull(); }, 60000); document.addEventListener("langchange", drawPresence);
+  /* --- кнопка «позвать»: уходит в ту же форму, на почту приходит уведомление --- */
+  const ping = document.getElementById("pingBtn"); let pingT;
+  const showToast = m => { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(pingT); pingT = setTimeout(() => t.hidden = true, 4200); };
+  ping.addEventListener("click", async () => {
+    let last = 0; try { last = +localStorage.getItem("pingLast") || 0; } catch (x) {}
+    const wait = Math.ceil((last + 60000 - Date.now()) / 1000);
+    if (wait > 0) { showToast(L().pingWait.replace("{s}", wait)); return; }
+    if (!target && !NOTIFY) { showToast(L().anonOff); return; }
+    ping.disabled = true; showToast("…");
+    try { await deliver("🔔 Сізді шақырып жатыр! (" + new Date().toLocaleString("ru-RU", {timeZone:PRESENCE.tz}) + ")", "ping"); try { localStorage.setItem("pingLast", Date.now()); } catch (x) {} showToast(L().pingOk); window.SFX && SFX.play("life"); }
+    catch (err) { console.warn("ping failed:", err && err.message); showToast(L().pingErr); }
+    finally { ping.disabled = false; }
+  });
+  document.getElementById("anonAgain").addEventListener("click", () => { done.hidden = true; form.hidden = false; say(""); msg.focus(); });
+  document.addEventListener("langchange", () => { if (status.textContent) say(""); });
+})();
+</script>
+<script>
+
+/* =====================================================================
+   НҰРБЕК-БОТ: отвечает по базе знаний, без внешних серверов
+   ===================================================================== */
+const Bot = (() => {
+  // нормализация: казахские буквы → близкие русские, чтобы «салем» = «сәлем»
+  const MAP = {"ә":"а","ғ":"г","қ":"к","ң":"н","ө":"о","ұ":"у","ү":"у","һ":"х","і":"и","ё":"е","й":"и"};
+  const norm = s => s.toLowerCase().replace(/[әғқңөұүһіёй]/g, c => MAP[c]).replace(/[^a-zа-я0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+
+  function detect(q){
+    if (/[әғқңөұүһі]/i.test(q)) return "kk";
+    const cyr = /[а-яё]/i.test(q), lat = /[a-z]/i.test(q);
+    if (lat && !cyr) { const EN = /\b(who|what|where|when|why|how|are|is|am|do|does|you|your|me|my|tell|about|the|can|study|projects?|contact|hi|hello|hey|thanks?|bye|joke|time|site|made|speak|languages?|work|lab|game|crop|disease)\b/i;
+      return EN.test(q) ? "en" : document.documentElement.lang; }
+    if (cyr) {
+      const t = norm(q).split(" ");
+      const KK = ["сен","сиз","кимсин","кимсиз","калаи","кандаи","туралы","салем","салам","рахмет","жоба","жобалар","жобан","жобаларын","каида","окисын","окиисын","айтшы","айт","бар","ма","ме","ба","бе","па","пе","кандаи","кеш","кун","жасаисын","истеисин","сау","бол","мен","маган","сенин","озин"];
+      const RU = ["ты","вы","как","где","что","какие","какои","расскажи","привет","спасибо","кто","проекты","учишься","есть","мне","это","про","чем","сколько","можно","твои","твоя","тебе","себе","занимаешься","пока","здравствуи"];
+      let k = 0, r = 0; t.forEach(w => { if (KK.includes(w)) k++; if (RU.includes(w)) r++; });
+      if (k !== r) return k > r ? "kk" : "ru";
+      if (/(ться|ешь|ишь|ния|ние|ость|ые|ых|ого|ему)(\s|$)/.test(norm(q))) return "ru";
+      return document.documentElement.lang === "en" ? "ru" : document.documentElement.lang;
+    }
+    return document.documentElement.lang;
+  }
+
+  // намерения: ключевые основы слов (уже нормализованы) и вес
+  const I = [
+    ["greet",   "салем салам ассалау сэлем привет здравств здрасте добрыи хаи hi hello hey кайырлы салеметсиз"],
+    ["about",   "кимсин кимсиз мен:0.6 ким:0.6 озин:0.7 озиниз:0.7 таныстыр кто себе:0.8 расскажи:0.6 представ who yourself introduce about:0.6 туралы:0.3"],
+    ["study",   "оку:0.8 окисын окиисын окидын окимын университет универ вуз учиш учеб учишься магистр магистратур факультет кафедр курс:0.8 study studies studying university degree master student ясауи ясави яссауи yassawi хкту студент"],
+    ["projects","жоба проект project projects портфолио portfolio работы:0.8 жасаган сделал делаешь works"],
+    ["cereal",  "дан:1.5 дакыл:1.5 бидаи:1.5 астык:1.5 ауру:1.5 жапырак:1.5 зерн:1.5 пшениц:1.5 болезн:1.5 растен:1.5 лист:1.2 урожа:1.5 crop:1.5 crops:1.5 wheat:1.5 cereal:1.5 disease:1.5 plant:1.5 leaf:1.5 агро:1.5 машин:0.6 нейро:0.6 cnn:0.7 классифик:0.6 жиктеу:0.6 кескин:0.6 изображ:0.6 image:0.6 vision:0.6"],
+    ["ftth",    "ftth:1.5 qos:1.5 iptv:1.5 voip:1.5 gns3:1.5 pon:1.5 оптик:1.5 талшык:1.5 волокн:1.5 fiber:1.5 fibre:1.5 желилер:0.8 жели:0.8 сеть:0.8 сети:0.8 сетях:0.8 network networks olt дисперс:0.6"],
+    ["security","secure:1.5 secureaccess:1.5 кауипсиз:1.5 безопас:1.5 security:1.5 кибер:1.5 cyber:1.5 защит:1.2 коргау:1.2 access:0.6"],
+    ["thesis",  "диссертац dissertation thesis гылыми:0.7 научн:0.7 research:0.7 зерттеу:0.7 исследов:0.7"],
+    ["skills",  "дагды багыт багыттар кызыгу кызыгасын кызыктыр навык интерес умееш skills skill interests interest stack стек технолог мамандык специальн занимаеш аиналыс focus направлен work машин:0.5 обучен:0.5 machine:0.5 learning:0.5 окыту:0.5"],
+    ["contact", "байланыс хабарлас контакт почт email mail телеграм telegram github linkedin instagram инстаграм insta инста whatsapp ватсап вотсап уатсап tiktok тикток соцсет:2 социальн:2 social:2 алеуметтик:2 желилер:0.5 contact contacts reach написать связат жазуга"],
+    ["hire",    "жумыс вакан стаж intern internship hire hiring job трудоустр сотруднич collaborat бирге тагылымдама"],
+    ["lab",     "зертхана лаборатор lab демо demo симуляц simulat интерактив"],
+    ["game",    "оиын игр game play оина поигра"],
+    ["site",    "саит site website three javascript html жасалды сделан built made"],
+    ["langs",   "тил тилде язык языки language languages speak сонлеи соилеи говори англ english агылшын казакша орысша"],
+    ["thanks",  "рахмет рахмат спасиб thank thanks благодар thx"],
+    ["bye",     "пока свидан bye goodbye корискенше"],
+    ["bot",     "бот ботсын ботсыз ботпысын bot ии:1 ai:1 жасанды:0.6 искусствен:0.6 chatgpt gpt робот robot нейросеть:0.5 настоящ real шын"],
+    ["personal","жас:0.7 жаста неше:0.5 лет возраст age old:0.6 турасын турасыз живеш live:0.8 уилен женат жена married girlfriend девушк адрес address мекенжаи телефон phone номер number зарплат salary аилык"],
+    ["joke",    "азил анекдот шутк joke jokes funny кулкили смешн"],
+    ["time",    "уакыт сагат время час time clock которыи"],
+    ["anon",    "аноним:2 анонимно:2 жасырын:2 anonymous:2 anon:2 secret:1 тайно:1 хат:0.9"],
+    ["help",    "комек help помощ можешь умеешь:0.5 сурак:0.5 вопрос:0.5 керек:0.3"]
+  ].map(([id, kw]) => ({id, kw:kw.split(" ").map(k => { const [w, v] = k.split(":"); return {w:norm(w), v:v ? +v : 1}; })}));
+
+  function intent(q){
+    const toks = norm(q).split(" ").filter(Boolean), full = " " + toks.join(" ") + " ";
+    if (/ сау бол| кош бол/.test(full)) return "bye";
+    const sc = I.map(it => { let s = 0;
+      it.kw.forEach(({w, v}) => { if (toks.some(t => w.length <= 3 ? t === w : t.startsWith(w))) s += v; });
+      return [it.id, s]; }).filter(x => x[1] >= .85).sort((a, b) => b[1] - a[1]);
+    if (!sc.length) return null;
+    // «Привет, расскажи о проектах» — отвечаем по сути и добавляем приветствие
+    const rest = sc.filter(x => x[0] !== "greet");
+    if (sc[0][0] === "greet" && rest.length) return rest[0][0] + "+hi";
+    return sc[0][0];
+  }
+
+  const hr = () => new Date().getHours();
+  const hello = l => { const h = hr();
+    return {kk:h >= 5 && h < 11 ? "Қайырлы таң" : h < 18 && h >= 11 ? "Қайырлы күн" : h >= 18 && h < 23 ? "Қайырлы кеш" : "Сәлеметсіз бе",
+            ru:h >= 5 && h < 11 ? "Доброе утро" : h < 18 && h >= 11 ? "Добрый день" : h >= 18 && h < 23 ? "Добрый вечер" : "Здравствуйте",
+            en:h >= 5 && h < 12 ? "Good morning" : h < 18 && h >= 12 ? "Good afternoon" : h >= 18 && h < 23 ? "Good evening" : "Hello"}[l]; };
+  const contactsText = l => { const list = Object.entries(CONTACTS).filter(([, v]) => v);
+    if (!list.length) return {kk:"Байланыс деректері сайтқа әлі қосылмаған.", ru:"Контакты на сайт пока не добавлены.", en:"Contact details haven’t been added to the site yet."}[l];
+    return list.map(([k, v]) => LINKS[k][0] + ": " + HANDLE(k, v)).join("\n"); };
+  const time = () => new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  const pick = a => a[Math.random() * a.length | 0];
+
+  const SUG = {
+    kk:{def:["Сен кімсің?","Қайда оқисың?","Жобаларың","Диссертация","Бағыттарың","Зертхана","Жасырын хат","Әлеуметтік желілер"], proj:["Дәнді дақылдар жобасы","FTTH жобасы","SecureAccess"]},
+    ru:{def:["Кто ты?","Где учишься?","Проекты","Диссертация","Направления","Лаборатория","Анонимно","Соцсети"], proj:["Проект про зерновые","Проект FTTH","SecureAccess"]},
+    en:{def:["Who are you?","Where do you study?","Projects","Dissertation","What you work on","Lab","Anonymous message","Social links"], proj:["Crop disease project","FTTH project","SecureAccess"]}
+  };
+  const A = {
+    kk:{
+      greet:() => hello("kk") + "! Мен Нұрбектің цифрлық нұсқасымын. Оқуым, жобаларым және зертханам туралы сұраңыз.",
+      about:() => "Мен Исаев Нұрбекпін, Қожа Ахмет Ясауи атындағы ХҚТУ-да компьютерлік инженерия бойынша 1-курс магистрантымын. Машиналық оқыту, талшықты-оптикалық желілер, бұлтты технологиялар және ақпараттық қауіпсіздікпен айналысамын.",
+      study:() => "Қожа Ахмет Ясауи атындағы Халықаралық қазақ-түрік университетінде оқимын: Инженерия факультеті, Компьютерлік инженерия кафедрасы, магистратураның 1-курсы.",
+      projects:() => "Негізгі үш жобам:\n1) Дәнді дақылдар ауруларын кескін бойынша анықтау (машиналық оқыту).\n2) FTTH желілеріндегі IPTV, VoIP және деректер QoS-і (GNS3).\n3) SecureAccess, ақпараттық қауіпсіздік жобасы.\nҚайсысы туралы толығырақ айтайын?",
+      cereal:() => "Дәнді дақылдар ауруларын жапырақ суреттері бойынша анықтау және жіктеу әдістерін салыстырып зерттеймін. Бұл жоба болашақ диссертациямның негізі болады. Зертханадағы «Нейросеть көзі» демосы CNN-нің бірінші қабаты қалай жұмыс істейтінін көрсетеді.",
+      ftth:() => "FTTH желілерінде IPTV, VoIP және деректер қызметтерінің QoS көрсеткіштерін зерттеймін, желіні GNS3-те модельдеймін. Зертханада өз интернетіңіздің QoS-ін өлшеп көре аласыз.",
+      security:() => "SecureAccess — «Ақпараттық жүйелердің қауіпсіздігі мен басқару» пәні бойынша жобам.",
+      thesis:() => "Жоспарланған диссертация тақырыбым: «Жасанды интеллект әдістері негізінде дәнді дақылдар ауруларын анықтау және жіктеу моделін әзірлеу».",
+      skills:() => "Негізгі бағыттарым:\n• машиналық оқыту: кескіндерді жіктеу, регрессия модельдері;\n• талшықты-оптикалық желілер: FTTH, дисперсия, QoS;\n• ақпараттық қауіпсіздік;\n• бұлттық деректер базасының өнімділігі.",
+      contact:() => contactsText("kk"),
+      hire:() => "Ынтымақтастық, тағылымдама немесе ортақ жоба туралы маған тікелей жазыңыз.\n" + contactsText("kk"),
+      lab:() => "Зертханада үш интерактивті демо бар: талшықтағы дисперсия, интернетіңіздің QoS-і және нейросеть жапырақты қалай көретіні.",
+      game:() => "«Желіні қорға» ойынында деректер пакеттерін ұстап, вирустардан қашасыз. Рекордыңыз браузерде сақталады.",
+      site:() => "Бұл сайт бір HTML файлынан тұрады: HTML, CSS, JavaScript, ал 3D бөлігі Three.js-пен жасалған. Мен де Three.js-пен жасалғанмын.",
+      langs:() => "Қазақ және орыс тілдерінде сөйлеймін, ағылшын тілін үйреніп жүрмін. Маған үш тілдің кез келгенінде жаза аласыз.",
+      thanks:() => "Оқасы жоқ! Тағы сұрағыңыз болса, жазыңыз.",
+      bye:() => "Сау болыңыз! Қайта келіңіз.",
+      bot:() => "Мен Нұрбектің өзі емеспін, дайын жауаптар базасымен жұмыс істейтін шағын ботпын. Нұрбек, оның оқуы мен жобалары туралы сұрақтарға жауап беремін.",
+      personal:() => "Мұндай жеке сұрақтарға жауап бермеймін. Нұрбектің өзіне жазсаңыз, ол жауап береді.",
+      joke:() => pick(["UDP туралы әзіл айтар едім, бірақ ол сізге жетпеуі мүмкін.","Оптикалық талшық туралы әзіл айтайын деп едім, бірақ дисперсиядан мағынасы жайылып кетті.","Шамды ауыстыру үшін неше программист керек? Ешқайсысы: бұл аппараттық мәселе."]),
+      time:() => "Сіздің уақытыңыз бойынша қазір " + time() + ".",
+      help:() => "Менен мына тақырыптар бойынша сұраңыз: мен туралы, оқуым, жобаларым, диссертация, бағыттарым, тілдер, зертхана, ойын, байланыс.",
+      anon:() => "Маған жасырын хат жаза аласыз: сұрақ, пікір немесе ұсыныс. Атыңызды жазбасаңыз, кім жазғанын білмеймін.",
+      none:() => "Бұл сұраққа әлі дайын жауабым жоқ. Мына тақырыптардың бірін таңдаңыз:",
+      go:{lab:"Зертханаға өту",cnn:"Демоны ашу",qos:"QoS өлшеу",game:"Ойынға өту",projects:"Жобаларды көру",contact:"Әлеуметтік желілер",anon:"Жасырын жазу"}
+    },
+    ru:{
+      greet:() => hello("ru") + "! Я цифровая версия Нурбека. Спрашивайте об учёбе, проектах и лаборатории.",
+      about:() => "Я Исаев Нурбек, магистрант 1 курса по компьютерной инженерии в МКТУ имени Ходжи Ахмеда Ясави. Занимаюсь машинным обучением, волоконно-оптическими сетями, облачными технологиями и информационной безопасностью.",
+      study:() => "Учусь в Международном казахско-турецком университете имени Ходжи Ахмеда Ясави: инженерный факультет, кафедра компьютерной инженерии, 1 курс магистратуры.",
+      projects:() => "Три основных проекта:\n1) Распознавание болезней зерновых по изображениям (машинное обучение).\n2) QoS для IPTV, VoIP и данных в сетях FTTH (GNS3).\n3) SecureAccess, проект по информационной безопасности.\nО каком рассказать подробнее?",
+      cereal:() => "Сравниваю методы обнаружения и классификации болезней зерновых по фотографиям листьев. Этот проект станет основой моей будущей диссертации. Демо «Глаз нейросети» в лаборатории показывает, как работает первый слой CNN.",
+      ftth:() => "Исследую показатели QoS для IPTV, VoIP и передачи данных в сетях FTTH и моделирую сеть в GNS3. В лаборатории можно замерить QoS вашего собственного интернета.",
+      security:() => "SecureAccess — мой проект по дисциплине «Безопасность и управление информационными системами».",
+      thesis:() => "Планируемая тема диссертации: «Разработка модели обнаружения и классификации болезней зерновых культур на основе методов искусственного интеллекта».",
+      skills:() => "Мои основные направления:\n• машинное обучение: классификация изображений, регрессионные модели;\n• волоконно-оптические сети: FTTH, дисперсия, QoS;\n• информационная безопасность;\n• производительность облачных баз данных.",
+      contact:() => contactsText("ru"),
+      hire:() => "По поводу сотрудничества, стажировки или совместного проекта напишите мне напрямую.\n" + contactsText("ru"),
+      lab:() => "В лаборатории три интерактивных демо: дисперсия в волокне, QoS вашего интернета и то, как нейросеть видит лист.",
+      game:() => "В игре «Защити сеть» вы ловите пакеты данных и уворачиваетесь от вирусов. Рекорд сохраняется в браузере.",
+      site:() => "Этот сайт — один HTML-файл: HTML, CSS, JavaScript, а 3D сделано на Three.js. Меня тоже собрали на Three.js.",
+      langs:() => "Говорю на казахском и русском, учу английский. Можете писать мне на любом из трёх языков.",
+      thanks:() => "Пожалуйста! Если будут ещё вопросы, пишите.",
+      bye:() => "До свидания! Заходите ещё.",
+      bot:() => "Я не сам Нурбек, а небольшой бот с базой готовых ответов. Отвечаю на вопросы о Нурбеке, его учёбе и проектах.",
+      personal:() => "На такие личные вопросы я не отвечаю. Напишите самому Нурбеку, он ответит.",
+      joke:() => pick(["Я бы рассказал шутку про UDP, но не факт, что она до вас дойдёт.","Хотел пошутить про оптоволокно, но из-за дисперсии смысл расплылся.","Сколько программистов нужно, чтобы поменять лампочку? Ни одного: это аппаратная проблема."]),
+      time:() => "По вашему времени сейчас " + time() + ".",
+      help:() => "Спросите меня обо мне, учёбе, проектах, диссертации, направлениях, языках, лаборатории, игре или контактах.",
+      anon:() => "Мне можно написать анонимно: вопрос, отзыв или предложение. Если не укажете имя, я не узнаю, кто написал.",
+      none:() => "На этот вопрос у меня пока нет готового ответа. Выберите одну из тем:",
+      go:{lab:"Перейти в лабораторию",cnn:"Открыть демо",qos:"Замерить QoS",game:"Перейти к игре",projects:"Смотреть проекты",contact:"Соцсети",anon:"Написать анонимно"}
+    },
+    en:{
+      greet:() => hello("en") + "! I’m Nurbek’s digital version. Ask me about my studies, projects and lab.",
+      about:() => "I’m Nurbek Issayev, a first-year Master’s student in Computer Engineering at Khoja Akhmet Yassawi University. I work on machine learning, fiber-optic networks, cloud technologies and information security.",
+      study:() => "I study at Khoja Akhmet Yassawi International Kazakh-Turkish University: Faculty of Engineering, Department of Computer Engineering, first year of the Master’s programme.",
+      projects:() => "My three main projects:\n1) Detecting cereal crop diseases from images (machine learning).\n2) QoS for IPTV, VoIP and data in FTTH networks (GNS3).\n3) SecureAccess, an information security project.\nWhich one should I tell you more about?",
+      cereal:() => "I compare methods for detecting and classifying cereal crop diseases from leaf images. This project will be the basis of my future dissertation. The “Through a CNN’s eyes” demo in the lab shows how the first layer of a CNN works.",
+      ftth:() => "I study QoS for IPTV, VoIP and data services in FTTH networks and model the network in GNS3. In the lab you can measure the QoS of your own connection.",
+      security:() => "SecureAccess is my project for the course on information systems security and management.",
+      thesis:() => "My planned dissertation topic: “Developing a model for detecting and classifying cereal crop diseases based on artificial intelligence methods”.",
+      skills:() => "What I work on:\n• machine learning: image classification, regression models;\n• fiber-optic networks: FTTH, dispersion, QoS;\n• information security;\n• cloud database performance.",
+      contact:() => contactsText("en"),
+      hire:() => "For collaboration, an internship or a joint project, please write to me directly.\n" + contactsText("en"),
+      lab:() => "The lab has three interactive demos: dispersion in a fiber, your internet’s QoS, and how a neural network sees a leaf.",
+      game:() => "In “Defend the network” you catch data packets and dodge viruses. Your best score is saved in your browser.",
+      site:() => "This site is a single HTML file: HTML, CSS and JavaScript, with the 3D parts built in Three.js. I was built with Three.js too.",
+      langs:() => "I speak Kazakh and Russian and I’m learning English. You can write to me in any of the three.",
+      thanks:() => "You’re welcome! Ask me anything else.",
+      bye:() => "Goodbye! Come back any time.",
+      bot:() => "I’m not Nurbek himself, just a small bot with a set of prepared answers. I answer questions about Nurbek, his studies and his projects.",
+      personal:() => "I don’t answer personal questions like that. Write to Nurbek himself and he’ll reply.",
+      joke:() => pick(["I’d tell you a UDP joke, but you might not get it.","I tried a fiber-optics joke, but dispersion spread the punchline too thin.","How many programmers does it take to change a light bulb? None, that’s a hardware problem."]),
+      time:() => "It’s " + time() + " where you are.",
+      help:() => "Ask me about myself, my studies, projects, dissertation, interests, languages, the lab, the game or contacts.",
+      anon:() => "You can send me an anonymous message: a question, feedback or an idea. If you leave your name out, I won’t know who wrote it.",
+      none:() => "I don’t have a ready answer for that yet. Pick one of these topics:",
+      go:{lab:"Go to the lab",cnn:"Open the demo",qos:"Measure QoS",game:"Go to the game",projects:"See projects",contact:"Social links",anon:"Write anonymously"}
+    }
+  };
+  const ACT = {cereal:{k:"cnn", target:"#lab", tab:"t-cnn"}, ftth:{k:"qos", target:"#lab", tab:"t-qos"}, lab:{k:"lab", target:"#lab"},
+               game:{k:"game", target:"#play"}, projects:{k:"projects", target:"#projects"}, contact:{k:"contact", target:"#contact"}, anon:{k:"anon", target:"#anon"}, hire:{k:"contact", target:"#contact"}};
+  const MOOD = {greet:"wave", bye:"wave", joke:"laugh", thanks:"nod", bot:"nod", personal:"shake"};
+
+  function answer(q, forceLang){
+    const l = forceLang || detect(q), raw = intent(q), hi = /\+hi$/.test(raw || ""), id = raw && raw.replace("+hi", ""), a = A[l];
+    const act = id && ACT[id] ? {...ACT[id], label:a.go[ACT[id].k]} : null;
+    const sugg = id === "projects" ? SUG[l].proj : id ? SUG[document.documentElement.lang].def.filter(() => true) : SUG[l].def;
+    return {id, lang:l, text:(hi ? hello(l) + "! " : "") + (id ? a[id] : a.none)(), act, sugg, mood:hi ? "wave" : MOOD[id] || null};
+  }
+  return {answer, greet:() => answer("салем", document.documentElement.lang), sug:() => SUG[document.documentElement.lang].def};
+})();
+window.Bot = Bot;
+
+/* ---------- окно чата у персонажа ---------- */
+(() => {
+  const msgs = document.getElementById("msgs"), form = document.getElementById("askForm"), inp = document.getElementById("askIn"), sugg = document.getElementById("sugg");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let busy = false, onlyGreeting = true;
+  const scroll = () => msgs.scrollTop = msgs.scrollHeight;
+  function bubble(role, text){ const d = document.createElement("div"); d.className = "msg " + role; d.textContent = text; msgs.appendChild(d); scroll(); return d; }
+  function chips(list){ sugg.innerHTML = ""; (list || []).forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t); sugg.appendChild(b); }); }
+  function go(act){ if (act.tab) document.getElementById(act.tab).click(); document.querySelector(act.target).scrollIntoView({behavior:RM ? "auto" : "smooth"}); }
+  async function say(r, instant){
+    const d = bubble("bot", "");
+    window.Avatar && Avatar.talk(true);
+    if (r.mood && window.Avatar) Avatar.mood(r.mood);
+    if (RM || instant) d.textContent = r.text;
+    else { const step = Math.max(2, Math.ceil(r.text.length / 70)); for (let i = 0; i <= r.text.length; i += step) { d.textContent = r.text.slice(0, i); scroll(); await wait(16); } }
+    d.textContent = r.text;
+    window.Avatar && Avatar.talk(false);
+    if (r.act) { const b = document.createElement("button"); b.type = "button"; b.className = "act"; b.textContent = r.act.label + " →"; b.onclick = () => go(r.act); d.appendChild(b); }
+    chips(r.sugg); scroll();
+  }
+  async function ask(q){
+    q = q.trim(); if (!q || busy) return;
+    busy = true; onlyGreeting = false; bubble("me", q); chips([]);
+    window.SFX && SFX.play("key");
+    const t = document.createElement("div"); t.className = "msg bot typing"; t.innerHTML = "<span></span><span></span><span></span>"; msgs.appendChild(t); scroll();
+    window.Avatar && Avatar.think(true);
+    await wait(RM ? 150 : 450 + Math.random() * 450);
+    t.remove(); window.Avatar && Avatar.think(false);
+    await say(Bot.answer(q));
+    busy = false;
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); const v = inp.value; inp.value = ""; ask(v); });
+  inp.addEventListener("keydown", e => { if ((e.key === "Enter" || e.keyCode === 13) && !e.isComposing) { e.preventDefault(); const v = inp.value; inp.value = ""; ask(v); } });
+  // приветствие; при смене языка — заново, если разговор ещё не начинался
+  function greet(){ msgs.innerHTML = ""; say(Bot.greet(), true); }
+  document.addEventListener("langchange", () => { if (onlyGreeting) greet(); });
+  greet();
+  // кнопки «Задать вопрос»
+  const focusAsk = () => { document.getElementById("station").scrollIntoView({behavior:RM ? "auto" : "smooth", block:"center"}); setTimeout(() => inp.focus({preventScroll:true}), RM ? 0 : 450); };
+  document.getElementById("ctaAsk").addEventListener("click", focusAsk);
+  const fab = document.getElementById("askFab");
+  fab.addEventListener("click", focusAsk);
+  new IntersectionObserver(es => fab.hidden = es[0].isIntersecting, {threshold:.15}).observe(document.getElementById("station"));
+  // часы в строке состояния
+  const clock = document.getElementById("clock");
+  const tick = () => clock.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  tick(); setInterval(tick, 20000);
+})();
+
+</script>
+<script>
+
+/* =====================================================================
+   ДОПОЛНЕНИЯ: тексты, звук, след курсора, пасхалка, орнамент,
+   лаборатория (дисперсия, QoS, CNN), терминал
+   ===================================================================== */
+(() => {
+const LT = {
+kk:{navLab:"Зертхана",soundOn:"Дыбыс қосулы",soundOff:"Дыбыс өшірулі",
+todMorning:"Жарық түсі сіздің уақытыңызға сай: таңғы алтын",todDay:"Жарық түсі сіздің уақытыңызға сай: күндізгі ақ",
+todEvening:"Жарық түсі сіздің уақытыңызға сай: кешкі қызғылт",todNight:"Жарық түсі сіздің уақытыңызға сай: түнгі көкшіл",
+egg:"Құпия табылды: кемпірқосақ режимі!",
+labH:"Зертхана",labP:"Зерттеу тақырыптарымның үш интерактивті демосы. Параметрлерді өзгертіп, нәтижесін бірден көріңіз.",
+tabDisp:"Дисперсия",tabQos:"Интернет QoS",tabCnn:"Нейросеть көзі",
+dispH:"Талшықтағы жарық импульсі",dispP:"Әр түрлі толқын ұзындығы талшықта әр түрлі жылдамдықпен жүреді, сондықтан импульс жайылады. Жарық көзін, ұзындықты және жылдамдықты өзгертіп көріңіз.",
+dSrc:"Жарық көзі",dFP:"FP лазер",dDFB:"DFB лазер",dWl:"Толқын ұзындығы",dLen:"Талшық ұзындығы",dRate:"Жылдамдық",
+dIn:"Кіріс сигнал",dOut:"Шығыс сигнал",dSpread:"Импульс жайылуы",dBit:"Бір бит уақыты",dErr:"Қате биттер",
+vOk:"Сигнал таза: биттер анық ажыратылады.",vWarn:"Импульстер қабаттаса бастады: қабылдағышқа қиындау.",vBad:"Биттер араласып кетті: дисперсияны өтеу немесе басқа жарық көзі керек.",
+dNote:"Жеңілдетілген модель: тек хроматикалық дисперсия, бір модалы G.652 талшығы.",
+qosH:"Сіздің интернетіңіздің QoS-і",qosP:"Сайт серверге 30 шағын сұрау жіберіп, кідірісті, джиттерді және жоғалған пакеттерді өлшейді. Содан кейін байланыс VoIP пен IPTV-ге жарай ма, соны көрсетеді.",
+qosRun:"Өлшеуді бастау",qosAgain:"Қайта өлшеу",qosRunning:"Өлшеп жатыр…",
+qosNote:"Өлшеу браузердегі HTTP сұраулары арқылы жасалады, сондықтан нәтиже кәдімгі ping-тен сәл жоғары болады.",
+qLat:"Кідіріс",qJit:"Джиттер",qLoss:"Жоғалту",qYou:"Сіз",qSrv:"Сервер",
+sVoip:"VoIP қоңырау",sIptv:"IPTV және бейне",sCall:"Бейнеқоңырау",sGame:"Онлайн ойын",
+stGood:"жақсы",stOk:"орташа",stBad:"нашар",stWait:"—",
+cnnH:"Нейросеть жапырақты қалай көреді",cnnP:"Жапыраққа дақ салыңыз. 3×3 сүзгі суретті аралап, белгілер картасын құрады. CNN-нің бірінші қабаты осылай жұмыс істейді.",
+cTool:"Құрал",cBrush:"Дақ салу",cErase:"Өшіргіш",cFilter:"Сүзгі",cSpot:"Дақ детекторы",cEdge:"Шеттер",
+cRun:"Сүзгіні жүргізу",cRand:"Кездейсоқ дақтар",cClear:"Тазалау",
+cIn:"Кіріс сурет",cK:"Сүзгі 3×3",cOut:"Белгілер картасы",
+cFound:"Ауру белгісі табылды",cNone:"Ауру белгісі табылмады",cArea:"зақымдалған аумақ",
+cNote:"Бұл оқу демосы, нақты диагноз емес."},
+ru:{navLab:"Лаборатория",soundOn:"Звук включён",soundOff:"Звук выключен",
+todMorning:"Цвет луча зависит от вашего времени: утреннее золото",todDay:"Цвет луча зависит от вашего времени: дневной белый",
+todEvening:"Цвет луча зависит от вашего времени: вечерний розовый",todNight:"Цвет луча зависит от вашего времени: ночной голубой",
+egg:"Секрет найден: режим радуги!",
+labH:"Лаборатория",labP:"Три интерактивных демо по темам моих исследований. Меняйте параметры и сразу смотрите на результат.",
+tabDisp:"Дисперсия",tabQos:"QoS интернета",tabCnn:"Глаз нейросети",
+dispH:"Световой импульс в волокне",dispP:"Разные длины волн идут по волокну с разной скоростью, поэтому импульс расплывается. Меняйте источник, длину и скорость.",
+dSrc:"Источник света",dFP:"FP-лазер",dDFB:"DFB-лазер",dWl:"Длина волны",dLen:"Длина волокна",dRate:"Скорость",
+dIn:"Входной сигнал",dOut:"Выходной сигнал",dSpread:"Уширение импульса",dBit:"Длительность бита",dErr:"Ошибочные биты",
+vOk:"Сигнал чистый: биты чётко различимы.",vWarn:"Импульсы начали накладываться: приёмнику труднее.",vBad:"Биты смешались: нужна компенсация дисперсии или другой источник.",
+dNote:"Упрощённая модель: только хроматическая дисперсия, одномодовое волокно G.652.",
+qosH:"QoS вашего интернета",qosP:"Сайт отправляет на сервер 30 маленьких запросов и измеряет задержку, джиттер и потери. Затем показывает, подходит ли соединение для VoIP и IPTV.",
+qosRun:"Начать замер",qosAgain:"Замерить снова",qosRunning:"Измеряю…",
+qosNote:"Замер идёт через HTTP-запросы браузера, поэтому результат чуть выше обычного ping.",
+qLat:"Задержка",qJit:"Джиттер",qLoss:"Потери",qYou:"Вы",qSrv:"Сервер",
+sVoip:"VoIP-звонок",sIptv:"IPTV и видео",sCall:"Видеозвонок",sGame:"Онлайн-игра",
+stGood:"хорошо",stOk:"средне",stBad:"плохо",stWait:"—",
+cnnH:"Как нейросеть видит лист",cnnP:"Нарисуйте пятна на листе. Фильтр 3×3 проходит по изображению и строит карту признаков. Так работает первый слой CNN.",
+cTool:"Инструмент",cBrush:"Пятно",cErase:"Ластик",cFilter:"Фильтр",cSpot:"Детектор пятен",cEdge:"Границы",
+cRun:"Прогнать фильтр",cRand:"Случайные пятна",cClear:"Очистить",
+cIn:"Входное изображение",cK:"Фильтр 3×3",cOut:"Карта признаков",
+cFound:"Признак болезни найден",cNone:"Признаков болезни нет",cArea:"поражённая площадь",
+cNote:"Это учебное демо, а не настоящий диагноз."},
+en:{navLab:"Lab",soundOn:"Sound on",soundOff:"Sound off",
+todMorning:"The beam follows your local time: morning gold",todDay:"The beam follows your local time: daylight white",
+todEvening:"The beam follows your local time: evening pink",todNight:"The beam follows your local time: night blue",
+egg:"Secret found: rainbow mode!",
+labH:"Lab",labP:"Three interactive demos from my research topics. Change the settings and see the result right away.",
+tabDisp:"Dispersion",tabQos:"Your internet QoS",tabCnn:"Through a CNN’s eyes",
+dispH:"A light pulse in a fiber",dispP:"Different wavelengths travel through the fiber at different speeds, so the pulse spreads out. Change the source, length and bit rate.",
+dSrc:"Light source",dFP:"FP laser",dDFB:"DFB laser",dWl:"Wavelength",dLen:"Fiber length",dRate:"Bit rate",
+dIn:"Input signal",dOut:"Output signal",dSpread:"Pulse spread",dBit:"Bit period",dErr:"Bit errors",
+vOk:"Clean signal: bits are easy to tell apart.",vWarn:"Pulses are starting to overlap: harder for the receiver.",vBad:"Bits have smeared together: you need dispersion compensation or a different source.",
+dNote:"Simplified model: chromatic dispersion only, G.652 single-mode fiber.",
+qosH:"Your internet’s QoS",qosP:"The site sends 30 small requests to a server and measures latency, jitter and loss. Then it shows whether your connection suits VoIP and IPTV.",
+qosRun:"Run the test",qosAgain:"Test again",qosRunning:"Measuring…",
+qosNote:"The test uses HTTP requests from your browser, so results run a little higher than a regular ping.",
+qLat:"Latency",qJit:"Jitter",qLoss:"Loss",qYou:"You",qSrv:"Server",
+sVoip:"VoIP call",sIptv:"IPTV and video",sCall:"Video call",sGame:"Online gaming",
+stGood:"good",stOk:"fair",stBad:"poor",stWait:"—",
+cnnH:"How a neural network sees a leaf",cnnP:"Paint spots on the leaf. A 3×3 filter slides across the image and builds a feature map. That is how the first layer of a CNN works.",
+cTool:"Tool",cBrush:"Spot",cErase:"Eraser",cFilter:"Filter",cSpot:"Spot detector",cEdge:"Edges",
+cRun:"Run the filter",cRand:"Random spots",cClear:"Clear",
+cIn:"Input image",cK:"3×3 filter",cOut:"Feature map",
+cFound:"Disease sign found",cNone:"No disease signs",cArea:"affected area",
+cNote:"This is a learning demo, not a real diagnosis."}
+};
+for (const l in LT) Object.assign(T[l], LT[l]);
+const TL = () => T[document.documentElement.lang] || T.kk;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SPECC = ["#ff2d55","#ff7a1a","#ffd21a","#3cf06e","#1ad8ff","#3b6bff","#a34bff"];
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+function fitCanvas(cv){ const d = Math.min(devicePixelRatio, 2), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
+  const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); return {c, w, h}; }
+
+/* ---------- свет по времени суток ---------- */
+const hr = new Date().getHours();
+const tod = hr >= 5 && hr < 10 ? "Morning" : hr >= 10 && hr < 17 ? "Day" : hr >= 17 && hr < 21 ? "Evening" : "Night";
+document.documentElement.dataset.tod = tod.toLowerCase();
+
+/* ---------- звук (Web Audio, по умолчанию выключен) ---------- */
+const SFX = (() => {
+  let ac = null, on = false;
+  try { on = localStorage.getItem("sound") === "1"; } catch (e) {}
+  const btn = $("#soundBtn");
+  const ensure = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
+    if (ac.state === "suspended") ac.resume(); return ac; };
+  function tone(f, dur = .12, type = "sine", vol = .1, when = 0, slide = 0){
+    if (!on || !ensure()) return;
+    const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f * slide), t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .03);
+  }
+  const P = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+  let combo = 0, comboT = 0;
+  const label = () => { btn.setAttribute("aria-pressed", on); const l = on ? TL().soundOn : TL().soundOff; btn.title = l; btn.setAttribute("aria-label", l); };
+  const api = {
+    get on(){ return on; },
+    set(v){ on = v; try { localStorage.setItem("sound", v ? "1" : "0"); } catch (e) {} label();
+      if (v) { tone(660, .12, "triangle", .1); tone(990, .18, "triangle", .08, .08); } },
+    play(n, x){
+      if (!on) return;
+      const now = performance.now();
+      switch (n) {
+        case "catch": combo = now - comboT < 1500 ? Math.min(combo + 1, 6) : 0; comboT = now; tone(P[combo], .14, "triangle", .11); break;
+        case "life":  [0, 2, 4].forEach((k, i) => tone(P[k], .16, "triangle", .1, i * .07)); break;
+        case "hit":   tone(190, .28, "sawtooth", .07, 0, .5); break;
+        case "miss":  tone(330, .18, "square", .035, 0, .7); break;
+        case "over":  [4, 2, 0].forEach((k, i) => tone(P[k] / 2, .24, "triangle", .1, i * .13)); break;
+        case "click": tone(880, .05, "square", .025); break;
+        case "tick":  tone(Math.max(300, 1300 - (x || 0) * 3), .05, "sine", .05); break;
+        case "chord": P.forEach((f, i) => tone(f / 2, 1, "sine", .045, i * .06)); break;
+        case "egg":   P.concat(P.map(f => f * 2)).forEach((f, i) => tone(f, .18, "triangle", .06, i * .05)); break;
+        case "key":   tone(1400, .025, "square", .015); break;
+      }
+    }
+  };
+  btn.addEventListener("click", () => api.set(!on));
+  document.addEventListener("langchange", label); label();
+  return api;
+})();
+window.SFX = SFX;
+$("#avatar").addEventListener("click", () => { SFX.play("chord"); window.Avatar && Avatar.wave(); });
+
+/* ---------- слой эффектов: след-фотон, конфетти, «матрица» ---------- */
+const fx = $("#fx"), fc = fx.getContext("2d");
+let fxW = 0, fxH = 0, parts = [], drops = [], matrixUntil = 0, fxRun = false, hueI = 0;
+function fxSize(){ const d = Math.min(devicePixelRatio, 2); fxW = innerWidth; fxH = innerHeight; fx.width = fxW*d; fx.height = fxH*d; fc.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", fxSize); fxSize();
+const GLYPHS = "01ӘҒҚҢӨҰҮІ<>/{}#";
+function fxLoop(now){
+  fc.clearRect(0, 0, fxW, fxH);
+  if (now < matrixUntil) drops.forEach(d => { if ((d.t += 1) % 3) return; d.y += 18;
+    if (d.y > fxH + 20) d.y = -Math.random() * 300;
+    parts.push({x:d.x, y:d.y, vx:0, vy:0, g:0, r:0, l:1.3, decay:.03, ch:GLYPHS[Math.random()*GLYPHS.length|0], c:d.c}); });
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i];
+    p.l -= p.decay; if (p.l <= 0) { parts.splice(i, 1); continue; }
+    p.x += p.vx; p.y += p.vy; p.vy += p.g;
+    fc.globalAlpha = Math.min(1, p.l); fc.fillStyle = p.c;
+    if (p.ch) { fc.font = "700 16px monospace"; fc.fillText(p.ch, p.x, p.y); }
+    else if (p.sq) { fc.save(); fc.translate(p.x, p.y); fc.rotate(p.l * 6); fc.fillRect(-p.r, -p.r * .5, p.r * 2, p.r); fc.restore(); }
+    else { fc.beginPath(); fc.arc(p.x, p.y, p.r * p.l, 0, 6.283); fc.fill(); }
+  }
+  fc.globalAlpha = 1;
+  if (parts.length || now < matrixUntil) requestAnimationFrame(fxLoop); else fxRun = false;
+}
+const fxKick = () => { if (!fxRun) { fxRun = true; requestAnimationFrame(fxLoop); } };
+function confetti(){
+  for (let i = 0; i < 170; i++) parts.push({x:fxW/2 + (Math.random() - .5) * fxW * .8, y:-20 - Math.random() * fxH * .4,
+    vx:(Math.random() - .5) * 4, vy:2 + Math.random() * 4, g:.05, r:4 + Math.random() * 4, l:2.4, decay:.008, sq:true, c:SPECC[i % 7]});
+  fxKick();
+}
+function matrix(){
+  if (RM) return;
+  drops = []; for (let x = 8; x < fxW; x += 22) drops.push({x, y:-Math.random() * fxH, t:Math.random() * 3 | 0, c:(x / 22 | 0) % 3 ? "#e9a23b" : "#5bc0cc"});
+  matrixUntil = performance.now() + 4500; fxKick();
+}
+
+/* ---------- пасхалка: наберите «nurbek» или 5 раз нажмите на имя вверху ---------- */
+const toast = $("#toast"); let toastT;
+function showToast(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toast.hidden = true, 3800); }
+function rainbow(){
+  showToast(TL().egg); SFX.play("egg");
+  window.Avatar && Avatar.wave();
+  matrix();
+}
+let typed = "";
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (!e.key || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-8);
+  if (/(nurbek|нурбек|нұрбек)$/.test(typed)) { typed = ""; rainbow(); }
+});
+let taps = 0, tapT = 0;
+$(".mark").addEventListener("click", () => { const n = performance.now(); taps = n - tapT < 700 ? taps + 1 : 1; tapT = n; if (taps >= 5) { taps = 0; rainbow(); } });
+
+/* ---------- орнамент «қошқар мүйіз» в цветах спектра ---------- */
+let oyuId = 0;
+function drawOyu(el){
+  const tiles = Math.max(3, Math.round(el.clientWidth / 120)), W = tiles * 120, id = "og" + (oyuId++);
+  const half = "M60 36 C60 20 48 10 34 12 C20 14 14 28 22 36 C28 42 38 38 36 30 C35 25 29 25 28 29 M60 36 C60 48 50 54 40 52 C32 50 32 42 38 42";
+  let p = "";
+  for (let i = 0; i < tiles; i++) p += `<g transform="translate(${i * 120} 0)"><path pathLength="1" d="${half}"/><path pathLength="1" d="${half}" transform="translate(120 0) scale(-1 1)"/><path pathLength="1" d="M60 36 V60"/></g>`;
+  const stops = SPECC.map((c, i) => `<stop offset="${i / 6}" stop-color="${c}"/>`).join("");
+  el.innerHTML = `<svg viewBox="-4 0 ${W + 8} 66"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0">${stops}</linearGradient></defs>
+    <g fill="none" stroke="#e9a23b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</g><path pathLength="1" d="M0 62 H${W}" fill="none" stroke="#e9a23b" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+}
+const oyuIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); oyuIO.unobserve(e.target); } }), {threshold:.6});
+document.querySelectorAll(".oyu").forEach(el => { drawOyu(el); oyuIO.observe(el); });
+let oyuR; addEventListener("resize", () => { clearTimeout(oyuR); oyuR = setTimeout(() => document.querySelectorAll(".oyu").forEach(drawOyu), 200); });
+
+/* ---------- переключатели-сегменты ---------- */
+function segs(scope, cb){
+  scope.querySelectorAll(".seg").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    SFX.play("click"); cb(g.dataset.name, b.dataset.v);
+  }));
+}
+
+/* ---------- вкладки лаборатории ---------- */
+const tabs = [...document.querySelectorAll("#lab [role=tab]")];
+function selectTab(t, focus){
+  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    $("#" + x.getAttribute("aria-controls")).hidden = !on; });
+  if (focus) t.focus();
+  SFX.play("click"); document.dispatchEvent(new Event("labtab"));
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(t));
+  t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); } });
+});
+let labVisible = false;
+new IntersectionObserver(es => { labVisible = es[0].isIntersecting; document.dispatchEvent(new Event("labtab")); }).observe($("#lab"));
+
+/* =====================================================================
+   1. ДИСПЕРСИЯ: Δτ = D · L · Δλ
+   ===================================================================== */
+(() => {
+  const cv = $("#dispCv"), panel = $("#tab-disp");
+  const st = {src:"led", wl:"1550", L:20, rate:1};
+  const DL = {led:40, fp:2, dfb:.1};            // ширина спектра источника, нм
+  const DD = {"1310":2, "1550":17};              // дисперсия G.652, пс/(нм·км)
+  const BITS = [1,0,1,1,0,1,0,0,1,1,1,0,1,0,0,1];
+  const lenIn = $("#dLen");
+  const tfmt = ps => ps < 1000 ? (ps < 10 ? ps.toFixed(1) : Math.round(ps)) + " ps" : (ps / 1000).toFixed(ps < 1e4 ? 2 : 1) + " ns";
+  let model;
+  function calc(){
+    const dt = DD[st.wl] * st.L * DL[st.src], T = 1000 / st.rate, r = dt / T;
+    const s0 = .22, s = Math.sqrt(s0 * s0 + Math.pow(r / 2.355, 2)), a = s0 / s;
+    const wave = (x, sig, amp) => { let v = 0; for (let k = -2; k < BITS.length + 2; k++) { const b = BITS[(k + BITS.length) % BITS.length];
+      if (b) v += amp * Math.exp(-Math.pow(x - (k + .5), 2) / (2 * sig * sig)); } return v; };
+    const dec = BITS.map((b, k) => wave(k + .5, s, a) > .5 ? 1 : 0);
+    const errs = dec.reduce((n, d, k) => n + (d !== BITS[k]), 0);
+    model = {dt, T, r, s0, s, a, wave, dec, errs};
+    $("#dLenV").textContent = st.L + " km";
+    $("#dSpread").textContent = tfmt(dt); $("#dBit").textContent = tfmt(T);
+    $("#dErr").textContent = errs + " / " + BITS.length;
+    const v = $("#dVerdict"), cls = errs > 0 || r >= .7 ? "bad" : r >= .3 ? "warn" : "ok";
+    v.className = "verdict " + cls; v.dataset.t = {ok:"vOk", warn:"vWarn", bad:"vBad"}[cls]; v.textContent = TL()[v.dataset.t];
+  }
+  segs(panel, (k, v) => { st[k] = k === "rate" ? parseFloat(v) : v; calc(); });
+  lenIn.addEventListener("input", () => { st.L = +lenIn.value; calc(); });
+  calc();
+
+  function draw(t){
+    const {c, w, h} = fitCanvas(cv); if (!w) return;
+    c.clearRect(0, 0, w, h);
+    const m = model, x0 = 58, x1 = w - 58, len = x1 - x0, fy = 64;
+    // волокно
+    c.fillStyle = "rgba(255,255,255,.05)"; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(x0, fy - 22, len, 44, 22); c.fill(); c.stroke();
+    c.font = "700 13px 'Golos Text', sans-serif"; c.textBaseline = "middle"; c.textAlign = "center";
+    [["TX", 26], ["RX", w - 26]].forEach(([s, x]) => { c.fillStyle = "#e9a23b"; c.beginPath(); c.roundRect(x - 22, fy - 16, 44, 32, 8); c.fill();
+      c.fillStyle = "#1a1209"; c.fillText(s, x, fy + 1); });
+    c.fillStyle = "rgba(255,255,255,.6)"; c.font = "500 12px 'Golos Text', sans-serif";
+    c.fillText("0 km", x0 + 18, fy + 36); c.fillText(st.L + " km", x1 - 22, fy + 36);
+    // импульсы: синие обгоняют, красные отстают (аномальная дисперсия)
+    c.save(); c.beginPath(); c.roundRect(x0, fy - 22, len, 44, 22); c.clip();
+    const slot = 66, shift = (RM ? 0 : t * .07), base = Math.floor(shift / slot);
+    for (let j = 0; j * slot < len + slot; j++) {
+      const x = x0 + (shift % slot) + j * slot, gi = base - j;
+      if (!BITS[((gi % 16) + 16) % 16]) continue;
+      const frac = (x - x0) / len, spread = Math.min(m.r, 2.6) * slot * frac;
+      for (let i = 0; i < 7; i++) {
+        const off = (3 - i) / 3 * spread / 2;
+        const g = c.createRadialGradient(x + off, fy, 0, x + off, fy, 14 + spread * .15);
+        g.addColorStop(0, SPECC[i]); g.addColorStop(1, SPECC[i] + "00");
+        c.globalAlpha = Math.max(.25, .9 / (1 + spread / 40)); c.fillStyle = g; c.fillRect(x + off - 40, fy - 22, 80, 44);
+      }
+      c.globalAlpha = Math.max(0, 1 - spread / 18); const wg = c.createRadialGradient(x, fy, 0, x, fy, 12); wg.addColorStop(0, "#fff"); wg.addColorStop(.4, "#fff"); wg.addColorStop(1, "#ffffff00"); c.fillStyle = wg; c.beginPath(); c.arc(x, fy, 12, 0, 6.283); c.fill();
+    }
+    c.restore(); c.globalAlpha = 1;
+    // осциллограммы
+    const n = BITS.length, px0 = 20, pw = w - 40;
+    const traces = [{y:130, label:TL().dIn, s:m.s0, a:1, col:"#ffffff"}, {y:h > 360 ? 250 : 232, label:TL().dOut, s:m.s, a:m.a, col:"#e9a23b"}];
+    const th = h > 360 ? 82 : 72;
+    traces.forEach((tr, ti) => {
+      c.fillStyle = "rgba(255,255,255,.75)"; c.font = "600 12.5px 'Golos Text', sans-serif"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.fillText(tr.label, px0, tr.y - 6);
+      c.strokeStyle = "rgba(255,255,255,.08)"; c.lineWidth = 1;
+      for (let k = 0; k <= n; k++) { const x = px0 + k * pw / n; c.beginPath(); c.moveTo(x, tr.y); c.lineTo(x, tr.y + th); c.stroke(); }
+      c.strokeStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.moveTo(px0, tr.y + th); c.lineTo(px0 + pw, tr.y + th); c.stroke();
+      if (ti) { c.setLineDash([5, 5]); c.strokeStyle = "rgba(226,101,79,.8)"; c.beginPath(); c.moveTo(px0, tr.y + th * .5); c.lineTo(px0 + pw, tr.y + th * .5); c.stroke(); c.setLineDash([]); }
+      c.strokeStyle = tr.col; c.lineWidth = 2.5; c.beginPath();
+      for (let i = 0; i <= 400; i++) { const xb = i / 400 * n, v = m.wave(xb, tr.s, tr.a), x = px0 + xb * pw / n, y = tr.y + th - Math.min(v, 1.15) * th * .9;
+        i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke();
+    });
+    // решения приёмника
+    const dy = traces[1].y + th + 10, bw = pw / n;
+    c.font = "700 12px 'Golos Text', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    m.dec.forEach((d, k) => { const ok = d === BITS[k], x = px0 + k * bw;
+      c.fillStyle = ok ? "#5ab88d" : "#e2654f"; c.beginPath(); c.roundRect(x + 3, dy, bw - 6, 20, 5); c.fill();
+      c.fillStyle = "#1a1209"; c.fillText(d, x + bw / 2, dy + 10.5); });
+  }
+  let raf = 0;
+  function loop(t){ draw(t); raf = (!panel.hidden && labVisible && !RM) ? requestAnimationFrame(loop) : 0; }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  document.addEventListener("labtab", kick);
+  document.addEventListener("langchange", () => { calc(); draw(performance.now()); });
+  new ResizeObserver(() => draw(performance.now())).observe(cv);
+  panel.addEventListener("input", () => RM && draw(0)); panel.addEventListener("click", () => RM && draw(0));
+})();
+
+/* =====================================================================
+   2. QoS: реальные замеры задержки, джиттера и потерь
+   ===================================================================== */
+(() => {
+  const cv = $("#qosCv"), panel = $("#tab-qos"), btn = $("#qosBtn");
+  const target = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "https://cdn.jsdelivr.net/npm/three@0.170.0/package.json";
+  const host = new URL(target).host;
+  async function ping(timeout = 2000){
+    const ctl = new AbortController(), id = setTimeout(() => ctl.abort(), timeout), t0 = performance.now();
+    try { await fetch(target + "?qos=" + Math.random().toString(36).slice(2), {method:"HEAD", mode:"no-cors", cache:"no-store", signal:ctl.signal});
+      return performance.now() - t0; }
+    catch (e) { return null; } finally { clearTimeout(id); }
+  }
+  window.httpPing = ping; window.httpPingHost = host;
+
+  const N = 30; let probes = [], flying = [], running = false, raf = 0;
+  const stats = () => { const ok = probes.filter(v => v !== null);
+    const avg = ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : null;
+    let jit = 0; for (let i = 1; i < ok.length; i++) jit += Math.abs(ok[i] - ok[i - 1]);
+    jit = ok.length > 1 ? jit / (ok.length - 1) : null;
+    return {avg, jit, loss:probes.length ? (probes.length - ok.length) / probes.length * 100 : null}; };
+  function readouts(){
+    const s = stats();
+    $("#qLat").textContent = s.avg === null ? "—" : Math.round(s.avg) + " ms";
+    $("#qJit").textContent = s.jit === null ? "—" : Math.round(s.jit) + " ms";
+    $("#qLoss").textContent = s.loss === null ? "—" : Math.round(s.loss) + "%";
+    return s;
+  }
+  // пороги: ITU-T G.114 (односторонняя задержка ≈ RTT/2 до 150 мс для голоса), типичные требования к джиттеру и потерям
+  const RULES = {
+    voip:s => s.avg/2 < 150 && s.jit < 30 && s.loss <= 1 ? "good" : s.avg/2 < 400 && s.jit < 60 && s.loss <= 5 ? "ok" : "bad",
+    iptv:s => s.jit < 50 && s.loss <= 1 ? "good" : s.jit < 100 && s.loss <= 5 ? "ok" : "bad",
+    call:s => s.avg < 300 && s.jit < 40 && s.loss <= 2 ? "good" : s.avg < 600 && s.jit < 80 && s.loss <= 6 ? "ok" : "bad",
+    game:s => s.avg < 60 && s.jit < 20 && s.loss <= 1 ? "good" : s.avg < 130 && s.jit < 40 && s.loss <= 3 ? "ok" : "bad"
+  };
+  function verdicts(s){
+    document.querySelectorAll("#tab-qos .services li").forEach(li => { const ch = li.querySelector(".chip");
+      const v = s ? (s.avg === null ? "bad" : RULES[li.dataset.s](s)) : null;
+      ch.className = "chip" + (v ? " " + v : ""); ch.dataset.t = v ? {good:"stGood", ok:"stOk", bad:"stBad"}[v] : "stWait";
+      ch.textContent = TL()[ch.dataset.t]; });
+  }
+  async function run(){
+    if (running) return; running = true; probes = []; flying = []; verdicts(null); readouts();
+    btn.disabled = true; btn.dataset.t = "qosRunning"; btn.textContent = TL().qosRunning; kick();
+    await ping();                                   // прогрев соединения, не считается
+    for (let i = 0; i < N; i++) {
+      const sent = performance.now(), rtt = await ping();
+      probes.push(rtt); flying.push({sent, rtt, end:performance.now()}); SFX.play("tick", rtt ?? 900); readouts();
+      await sleep(Math.max(40, 140 - (rtt || 0)));
+    }
+    running = false; verdicts(readouts());
+    btn.disabled = false; btn.dataset.t = "qosAgain"; btn.textContent = TL().qosAgain;
+  }
+  btn.addEventListener("click", run);
+
+  function draw(now){
+    const {c, w, h} = fitCanvas(cv); if (!w) return;
+    c.clearRect(0, 0, w, h);
+    const ay = 62, ax0 = 70, ax1 = w - 70;
+    c.strokeStyle = "rgba(255,255,255,.3)"; c.lineWidth = 2; c.setLineDash([6, 6]);
+    c.beginPath(); c.moveTo(ax0, ay); c.lineTo(ax1, ay); c.stroke(); c.setLineDash([]);
+    c.font = "700 13px 'Golos Text', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    [[ax0, TL().qYou, "#5ab88d"], [ax1, TL().qSrv, "#e9a23b"]].forEach(([x, s, col]) => {
+      c.fillStyle = col; c.beginPath(); c.arc(x, ay, 24, 0, 6.283); c.fill(); c.strokeStyle = "#1a1209"; c.lineWidth = 2.5; c.stroke();
+      c.fillStyle = "#fff"; c.fillText(s, x, ay + 40); });
+    c.fillStyle = "rgba(255,255,255,.55)"; c.font = "500 12px 'Golos Text', sans-serif"; c.fillText(host, w / 2, ay - 26);
+    // пакеты туда-обратно (анимация растянута, чтобы её было видно)
+    flying = flying.filter(f => now - f.end < 900);
+    flying.forEach(f => {
+      const p = Math.min(1, (now - f.end) / 900);
+      const lost = f.rtt === null, k = lost ? p * .5 : (p < .5 ? p * 2 : 2 - p * 2);
+      c.globalAlpha = lost ? 1 - p : 1; c.fillStyle = lost ? "#e2654f" : "#e9a23b";
+      c.beginPath(); c.arc(ax0 + (ax1 - ax0) * k, ay, 7, 0, 6.283); c.fill(); c.globalAlpha = 1;
+    });
+    // столбики RTT
+    const gx = 20, gy = 130, gw = w - 40, gh = h - gy - 26;
+    const ok = probes.filter(v => v !== null), mx = Math.max(150, ...ok) * 1.15;
+    c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1; c.fillStyle = "rgba(255,255,255,.5)"; c.textAlign = "right"; c.font = "500 11px 'Golos Text', sans-serif";
+    [0, .5, 1].forEach(f => { const y = gy + gh - f * gh; c.beginPath(); c.moveTo(gx + 36, y); c.lineTo(gx + gw, y); c.stroke(); c.fillText(Math.round(mx * f) + " ms", gx + 30, y); });
+    const bw = (gw - 40) / N;
+    probes.forEach((v, i) => { const x = gx + 40 + i * bw;
+      if (v === null) { c.fillStyle = "#e2654f"; c.font = "700 14px 'Golos Text', sans-serif"; c.textAlign = "center"; c.fillText("×", x + bw / 2, gy + 8); return; }
+      const bh = Math.max(3, v / mx * gh); c.fillStyle = v < 60 ? "#5ab88d" : v < 150 ? "#e9a23b" : "#e2654f";
+      c.beginPath(); c.roundRect(x + 2, gy + gh - bh, bw - 4, bh, 3); c.fill(); });
+    const s = stats();
+    if (s.avg !== null) { const y = gy + gh - s.avg / mx * gh; c.setLineDash([4, 4]); c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(gx + 40, y); c.lineTo(gx + gw, y); c.stroke(); c.setLineDash([]); }
+    if (!probes.length) { c.fillStyle = "rgba(255,255,255,.45)"; c.textAlign = "center"; c.font = "500 14px 'Golos Text', sans-serif"; c.fillText("▶ " + TL().qosRun, w / 2, gy + gh / 2); }
+  }
+  function loop(t){ draw(t); raf = (!panel.hidden && (running || flying.length)) ? requestAnimationFrame(loop) : 0; }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  document.addEventListener("labtab", () => draw(performance.now()));
+  document.addEventListener("langchange", () => { draw(performance.now()); if (!running && probes.length) verdicts(stats()); });
+  new ResizeObserver(() => draw(performance.now())).observe(cv);
+})();
+
+/* =====================================================================
+   3. CNN: свёртка 3×3 по изображению листа
+   ===================================================================== */
+(() => {
+  const N = 20, inC = $("#cnnIn"), outC = $("#cnnOut"), panel = $("#tab-cnn"), kg = $("#kgrid");
+  const leaf = new Uint8Array(N*N), vein = new Uint8Array(N*N), stem = new Uint8Array(N*N), shade = new Float32Array(N*N), spot = new Float32Array(N*N);
+  const ang = -.62, ca = Math.cos(ang), sa = Math.sin(ang);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const u = x - 9.5, v = y - 9.5, xr = u * ca - v * sa, yr = u * sa + v * ca, i = y * N + x;
+    const q = (xr + 9.4) / 18.8, halfW = q <= 0 || q >= 1 ? -1 : 5.4 * Math.pow(Math.sin(Math.PI * q), .85) * (1 - q * .25);
+    if (Math.abs(yr) <= halfW && Math.abs(xr) <= 9.4) { leaf[i] = 1; if (Math.abs(yr) < .6) vein[i] = 1; }
+    else if (Math.abs(yr) < .7 && xr < -9 && xr > -12.5) stem[i] = 1;
+    shade[i] = .82 + ((x * 73 + y * 151) % 17) / 17 * .18;
+  }
+  const KERN = {spot:[1,1,1,1,1,1,1,1,1].map(v => v / 9), edge:[-1,-1,-1,-1,8,-1,-1,-1,-1].map(v => v / 8)};
+  const st = {tool:"brush", kern:"spot"};
+  let feat = new Float32Array(N*N), scan = -1, scanStart = 0, raf = 0;
+  function conv(k){ const o = new Float32Array(N*N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const yy = y + j, xx = x + i;
+        if (yy >= 0 && yy < N && xx >= 0 && xx < N) s += spot[yy * N + xx] * k[(j + 1) * 3 + i + 1]; }
+      o[y * N + x] = st.kern === "edge" ? Math.min(1, Math.abs(s)) : Math.max(0, s); }
+    return o; }
+  function compute(){ feat = conv(KERN[st.kern]); result(); }
+  function detection(){ const sm = conv(KERN.spot); let bx = [N, N, -1, -1], hit = false;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (sm[y * N + x] >= .44) { hit = true;
+      bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }
+    let L = 0, S = 0; for (let i = 0; i < N*N; i++) if (leaf[i]) { L++; S += spot[i]; }
+    return {hit, bx, area:Math.round(S / L * 100)}; }
+  function result(){ const d = detection(), v = $("#cVerdict");
+    v.className = "verdict " + (d.hit ? "bad" : "ok"); v.dataset.t = d.hit ? "cFound" : "cNone";
+    v.textContent = TL()[v.dataset.t] + (d.hit ? " · " + d.area + "% " + TL().cArea : ""); return d; }
+  function kernelUI(active){
+    kg.innerHTML = KERN[st.kern].map((w, i) => { const raw = st.kern === "spot" ? "1/9" : (w > 0 ? "8" : "−1");
+      const bg = w > 0 ? "rgba(233,162,59,.16);color:#e9a23b" : "rgba(91,192,204,.14);color:#5bc0cc";
+      return `<span style="background:${bg}" class="${active ? "on" : ""}">${raw}</span>`; }).join(""); }
+  const heat = v => { v = Math.max(0, Math.min(1, v));
+    const a = v < .5 ? [20,25,31] : [91,192,204], b = v < .5 ? [91,192,204] : [233,162,59], t = v < .5 ? v * 2 : (v - .5) * 2;
+    return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`; };
+  function draw(now){
+    const A = fitCanvas(inC), B = fitCanvas(outC); if (!A.w) return;
+    const cs = A.w / N, cs2 = B.w / N, lim = scan >= 0 ? scan : N*N;
+    A.c.fillStyle = "#0d1014"; A.c.fillRect(0, 0, A.w, A.h);
+    for (let i = 0; i < N*N; i++) { const x = i % N, y = i / N | 0;
+      let col = null;
+      if (leaf[i]) col = spot[i] > 0 ? `rgb(${Math.round(150 * shade[i])},${Math.round(78 * shade[i])},20)` : vein[i] ? "#1f7a3a" : `rgb(${Math.round(47 * shade[i])},${Math.round(168 * shade[i])},${Math.round(79 * shade[i])})`;
+      else if (stem[i]) col = "#1f7a3a";
+      const ax = Math.round(x * cs), ay = Math.round(y * cs), aw = Math.round((x + 1) * cs) - ax, ah = Math.round((y + 1) * cs) - ay;
+      if (col) { A.c.fillStyle = col; A.c.fillRect(ax, ay, aw - 1, ah - 1); }
+      const bx = Math.round(x * cs2), by = Math.round(y * cs2), bw = Math.round((x + 1) * cs2) - bx, bh = Math.round((y + 1) * cs2) - by;
+      B.c.fillStyle = i < lim ? heat(feat[i]) : "#1b2129"; B.c.fillRect(bx, by, bw, bh);
+    }
+    if (scan >= 0 && scan < N*N) { const x = scan % N, y = scan / N | 0;
+      [[A.c, cs], [B.c, cs2]].forEach(([c, s], k) => { c.strokeStyle = k ? "#e6e9ed" : "#e9a23b"; c.lineWidth = 2;
+        k ? c.strokeRect(x * s, y * s, s, s) : c.strokeRect((x - 1) * s, (y - 1) * s, 3 * s, 3 * s); }); }
+    else { const d = detection(); if (d.hit) { const [x0, y0, x1, y1] = d.bx; A.c.setLineDash([6, 4]); A.c.strokeStyle = "#e9a23b"; A.c.lineWidth = 2;
+      A.c.strokeRect((x0 - .5) * cs, (y0 - .5) * cs, (x1 - x0 + 2) * cs, (y1 - y0 + 2) * cs); A.c.setLineDash([]); } }
+  }
+  function scanLoop(now){ scan = Math.floor((now - scanStart) / 1800 * N * N);
+    if (scan >= N*N) { scan = -1; kernelUI(false); draw(); raf = 0; return; }
+    draw(); raf = requestAnimationFrame(scanLoop); }
+  $("#cnnRun").addEventListener("click", () => { SFX.play("click"); compute(); if (RM) { draw(); return; }
+    kernelUI(true); scanStart = performance.now(); scan = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(scanLoop); });
+  function paint(e){ const r = inC.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+    [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx, dy]) => { const xx = x + dx, yy = y + dy;
+      if (xx >= 0 && xx < N && yy >= 0 && yy < N && leaf[yy * N + xx]) spot[yy * N + xx] = st.tool === "brush" ? 1 : 0; });
+    scan = -1; compute(); draw(); }
+  let down = false;
+  inC.addEventListener("pointerdown", e => { down = true; inC.setPointerCapture(e.pointerId); paint(e); });
+  inC.addEventListener("pointermove", e => down && paint(e));
+  addEventListener("pointerup", () => down = false);
+  function randomSpots(){ spot.fill(0); const cells = [...leaf.keys()].filter(i => leaf[i] && !vein[i]);
+    for (let b = 0; b < 2 + (Math.random() * 2 | 0); b++) { const c = cells[Math.random() * cells.length | 0], cx = c % N, cy = c / N | 0, r = 1 + Math.random() * 1.4;
+      for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) if (x >= 0 && x < N && y >= 0 && y < N && leaf[y * N + x] && Math.hypot(x - cx, y - cy) <= r) spot[y * N + x] = 1; }
+    scan = -1; compute(); draw(); }
+  $("#cnnRand").addEventListener("click", () => { SFX.play("click"); randomSpots(); });
+  $("#cnnClear").addEventListener("click", () => { SFX.play("click"); spot.fill(0); scan = -1; compute(); draw(); });
+  segs(panel, (k, v) => { st[k] = v; if (k === "kern") { kernelUI(false); compute(); } draw(); });
+  randomSpots(); kernelUI(false);
+  document.addEventListener("labtab", () => draw());
+  document.addEventListener("langchange", () => result());
+  new ResizeObserver(() => draw()).observe(inC);
+})();
+
+/* =====================================================================
+   ТЕРМИНАЛ: клавиша ` (или Ё) либо кнопка >_
+   ===================================================================== */
+(() => {
+  const term = $("#term"), out = $("#termOut"), inp = $("#termIn"), tbtn = $("#termBtn");
+  const H = {
+    kk:{help:[["help","командалар тізімі"],["about","мен туралы"],["projects","жобалар"],["focus","бағыттар"],["contact","байланыс"],["lab","зертханаға өту"],["game","ойынға өту"],["ping","серверге нақты ping (HTTP)"],["ask","ботқа сұрақ: ask сен кімсің?"],["lang","тіл: lang kk | ru | en"],["date","күн мен уақыт"],["whoami","сіз кімсіз"],["matrix","спектр жаңбыры"],["clear","экранды тазалау"],["exit","терминалды жабу"]],
+      secret:"Тағы бір құпия команда бар…",welcome:"NURBEK.SYS терминалына қош келдіңіз. Командалар тізімі үшін help деп жазыңыз.",
+      notFound:"команда табылмады",tryHelp:"help деп жазыңыз.",guest:"Сіз қонақсыз. Қош келдіңіз!",sudo:"Рұқсат жоқ. Бұл жүйенің әкімшісі — Нұрбек.",
+      noContacts:"Контактілер әлі қосылмаған.",pingStart:"{host} серверіне ping…",pingReply:"жауап: {ms} мс",pingLost:"күту уақыты бітті",
+      pingSum:"{n} пакет, жоғалту {loss}%, орташа {avg} мс",langSet:"Тіл ауыстырылды.",langUsage:"Қолдану: lang kk | ru | en"},
+    ru:{help:[["help","список команд"],["about","обо мне"],["projects","проекты"],["focus","направления"],["contact","контакты"],["lab","перейти в лабораторию"],["game","перейти к игре"],["ping","настоящий ping до сервера (HTTP)"],["ask","вопрос боту: ask кто ты?"],["lang","язык: lang kk | ru | en"],["date","дата и время"],["whoami","кто вы"],["matrix","спектральный дождь"],["clear","очистить экран"],["exit","закрыть терминал"]],
+      secret:"Есть ещё одна секретная команда…",welcome:"Добро пожаловать в терминал NURBEK.SYS. Наберите help, чтобы увидеть команды.",
+      notFound:"команда не найдена",tryHelp:"Наберите help.",guest:"Вы гость. Добро пожаловать!",sudo:"Доступ запрещён. Администратор этой системы — Нурбек.",
+      noContacts:"Контакты пока не добавлены.",pingStart:"ping до {host}…",pingReply:"ответ: {ms} мс",pingLost:"превышено время ожидания",
+      pingSum:"{n} пакета, потери {loss}%, среднее {avg} мс",langSet:"Язык переключён.",langUsage:"Использование: lang kk | ru | en"},
+    en:{help:[["help","list commands"],["about","about me"],["projects","projects"],["focus","what I work on"],["contact","contacts"],["lab","go to the lab"],["game","go to the game"],["ping","real ping to the server (HTTP)"],["ask","ask the bot: ask who are you?"],["lang","language: lang kk | ru | en"],["date","date and time"],["whoami","who you are"],["matrix","spectrum rain"],["clear","clear the screen"],["exit","close the terminal"]],
+      secret:"There is one more secret command…",welcome:"Welcome to the NURBEK.SYS terminal. Type help to see the commands.",
+      notFound:"command not found",tryHelp:"Type help.",guest:"You are a guest. Welcome!",sudo:"Permission denied. The admin of this system is Nurbek.",
+      noContacts:"No contacts added yet.",pingStart:"pinging {host}…",pingReply:"reply: {ms} ms",pingLost:"request timed out",
+      pingSum:"{n} packets, {loss}% loss, average {avg} ms",langSet:"Language switched.",langUsage:"Usage: lang kk | ru | en"}
+  };
+  const hx = () => H[document.documentElement.lang] || H.kk;
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  const print = (html, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+  const CMDS = ["ask","help","about","projects","focus","contact","lab","game","ping","lang","date","whoami","matrix","clear","exit","sudo","echo","rainbow"];
+  const hist = []; let hi = 0, started = false;
+  function open(){ term.hidden = false; tbtn.setAttribute("aria-expanded", true);
+    if (!started) { started = true; print("NURBEK.SYS", "big"); print(esc(hx().welcome), "dim"); }
+    inp.focus(); }
+  function close(){ term.hidden = true; tbtn.setAttribute("aria-expanded", false); tbtn.focus({preventScroll:true}); }
+  tbtn.addEventListener("click", () => term.hidden ? open() : close());
+  $("#termClose").addEventListener("click", close);
+  addEventListener("keydown", e => {
+    if (e.code === "Backquote" && !(e.target !== inp && e.target.closest && e.target.closest("input,textarea"))) { e.preventDefault(); term.hidden ? open() : close(); }
+    else if (e.key === "Escape" && !term.hidden) close();
+  });
+  async function run(line){
+    const [cmd = "", ...args] = line.trim().split(/\s+/), c = cmd.toLowerCase(), t = TL(), x = hx();
+    print(`<span class="c1">$</span> ${esc(line)}`);
+    switch (c) {
+      case "": break;
+      case "help": x.help.forEach(([k, d]) => print(`<span class="c2">${k.padEnd(10)}</span>${esc(d)}`)); print(esc(x.secret), "dim"); break;
+      case "about": print(esc(t.about)); break;
+      case "projects": [1, 2, 3].forEach(i => print(`<span class="c2">${i}.</span> ${esc(t["p" + i])}\n   <span class="dim">${esc(t["p" + i + "d"])}</span>`)); break;
+      case "focus": case "skills": [1, 2, 3, 4].forEach(i => print(`<span class="c3">●</span> ${esc(t["i" + i])}: <span class="dim">${esc(t["i" + i + "d"])}</span>`)); break;
+      case "contact": { const list = Object.entries(CONTACTS).filter(([, v]) => v);
+        if (!list.length) print(esc(x.noContacts));
+        else list.forEach(([k, v]) => print(`<span class="c2">${k.padEnd(10)}</span><a href="${esc(LINKS[k][1] + v)}" target="_blank" rel="noopener">${esc(HANDLE(k, v))}</a>`)); break; }
+      case "lab": case "game": close(); $(c === "lab" ? "#lab" : "#play").scrollIntoView({behavior:RM ? "auto" : "smooth"}); break;
+      case "ping": { print(esc(fmt(x.pingStart, {host:window.httpPingHost}))); const r = [];
+        for (let i = 0; i < 4; i++) { const ms = await window.httpPing(); r.push(ms); SFX.play("tick", ms ?? 900);
+          print(ms === null ? `<span class="c3">${esc(x.pingLost)}</span>` : esc(fmt(x.pingReply, {ms:Math.round(ms)}))); await sleep(350); }
+        const ok = r.filter(v => v !== null);
+        print(esc(fmt(x.pingSum, {n:4, loss:Math.round((4 - ok.length) / 4 * 100), avg:ok.length ? Math.round(ok.reduce((a, b) => a + b, 0) / ok.length) : "—"})), "c1"); break; }
+      case "lang": if (T[args[0]]) { setLang(args[0]); print(esc(hx().langSet)); } else print(esc(x.langUsage)); break;
+      case "date": print(new Date().toLocaleString({kk:"kk-KZ", ru:"ru-RU", en:"en-GB"}[document.documentElement.lang])); break;
+      case "ask": { const q = args.join(" "); if (!q) { print(esc(x.langUsage.replace(/lang.*$/, "ask …"))); break; }
+        const r = window.Bot ? Bot.answer(q) : null; if (r) print(esc(r.text), "c2"); break; }
+      case "whoami": print(esc(x.guest)); break;
+      case "sudo": print(esc(x.sudo), "c3"); break;
+      case "echo": print(esc(args.join(" "))); break;
+      case "matrix": close(); matrix(); break;
+      case "rainbow": rainbow(); break;
+      case "clear": out.innerHTML = ""; break;
+      case "exit": close(); break;
+      default: print(`<span class="c3">${esc(x.notFound)}: ${esc(c)}</span>. ${esc(x.tryHelp)}`);
+    }
+  }
+  function submit(){ const v = inp.value; inp.value = "";
+    if (v.trim()) hist.push(v); hi = hist.length; SFX.play("key"); run(v); inp.focus(); }
+  $("#termForm").addEventListener("submit", e => { e.preventDefault(); submit(); });
+  term.addEventListener("pointerup", e => { if (!e.target.closest("a,button") && !String(getSelection())) inp.focus({preventScroll:true}); });
+  addEventListener("keydown", e => {
+    if (term.hidden || e.target === inp || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest && e.target.closest("input,textarea") ) return;
+    if (e.key === "Enter" && term.contains(document.activeElement) && document.activeElement.tagName !== "BUTTON") { e.preventDefault(); submit(); }
+    else if (e.key.length === 1 && e.code !== "Backquote") inp.focus({preventScroll:true});
+  }, true);
+  inp.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.keyCode === 13) && !e.isComposing) { e.preventDefault(); submit(); }
+    else if (e.key === "ArrowUp" && hi > 0) { e.preventDefault(); inp.value = hist[--hi]; }
+    else if (e.key === "ArrowDown") { e.preventDefault(); hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; }
+    else if (e.key === "Tab") { e.preventDefault(); const m = CMDS.filter(k => k.startsWith(inp.value.trim().toLowerCase()) && k !== "rainbow");
+      if (m.length === 1) inp.value = m[0] + " "; else if (m.length > 1) print(m.join("  "), "dim"); }
+  });
+})();
+
+setLang(document.documentElement.lang);
+})();
+
+</script>
+<script>
+
+/* ================== МИНИ-ИГРА «Защити сеть» ================== */
+(() => {
+const L = () => T[document.documentElement.lang] || T.kk;
+const C = {ink:"#0f1216", bg:"#12171d", wheat:"#e9a23b", mint:"#5bc0cc", laser:"#e2654f", steel:"#aeb8c5"};
+const SPEC = ["#e9a23b","#5bc0cc","#aeb8c5","#e6e9ed"];
+const cv = document.getElementById("game"), ctx = cv.getContext("2d");
+const ov = document.getElementById("overlay"), btn = document.getElementById("gameBtn");
+const ovTitle = document.getElementById("ovTitle"), ovText = document.getElementById("ovText");
+let W = 0, H = 0, player, items = [], parts = [], score = 0, lives = 3, level = 1, spawnT = 0;
+let running = false, visible = true, last = 0, shake = 0, best = 0, flash = 0;
+const keys = {};
+try { best = +localStorage.getItem("netBest") || 0; } catch (e) {}
+
+function size(){
+  const dpr = Math.min(devicePixelRatio, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (player) { player.w = Math.max(90, W * .16); player.x = player.tx = Math.min(player.x, W - player.w/2); }
+  if (!running) draw();
+}
+function reset(){
+  player = {x:W/2, tx:W/2, w:Math.max(90, W * .16)};
+  items = []; parts = []; score = 0; lives = 3; level = 1; spawnT = .4; shake = 0;
+}
+const PKT = [{k:"IPTV",c:C.wheat},{k:"VoIP",c:C.mint},{k:"DATA",c:C.steel}];
+function spawn(){
+  const r = Math.random(), vChance = Math.min(.2 + level * .03, .42);
+  const it = {x:30 + Math.random() * (W - 60), y:-30, vy:(120 + level * 24) * (.85 + Math.random() * .3), rot:0, vr:(Math.random() - .5) * 3};
+  if (r < vChance) { it.type = "virus"; it.s = 14; }
+  else if (r < vChance + .05 && lives < 3) { it.type = "life"; it.s = 13; }
+  else { const p = PKT[Math.random() * 3 | 0]; it.type = "pkt"; it.k = p.k; it.c = p.c; it.s = 17; }
+  items.push(it);
+}
+function burst(x, y, cols, n = 18){
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 70 + Math.random() * 210;
+    parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 50, l:1, c:cols[i % cols.length]}); }
+}
+function update(dt){
+  if (keys.ArrowLeft)  player.tx -= 650 * dt;
+  if (keys.ArrowRight) player.tx += 650 * dt;
+  player.tx = Math.max(player.w/2, Math.min(W - player.w/2, player.tx));
+  player.x += (player.tx - player.x) * Math.min(1, dt * 20);
+  level = 1 + Math.floor(score / 100);
+  if ((spawnT -= dt) <= 0) { spawn(); spawnT = Math.max(.3, .95 - level * .07) * (.7 + Math.random() * .6); }
+  const py = H - 40;
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i]; it.y += it.vy * dt; it.rot += it.vr * dt;
+    const hit = it.y + it.s > py - 6 && it.y - it.s < py + 12 && Math.abs(it.x - player.x) < player.w/2 + it.s * .5;
+    if (hit) {
+      items.splice(i, 1);
+      if (it.type === "pkt")       { score += 10; burst(it.x, py, SPEC); SFX.play("catch"); }
+      else if (it.type === "life") { lives = Math.min(3, lives + 1); burst(it.x, py, ["#fff", C.laser], 26); SFX.play("life"); }
+      else                         { lives--; shake = .35; flash = .3; burst(it.x, py, [C.ink, C.laser], 28); SFX.play("hit"); }
+    } else if (it.y - it.s > H) {
+      items.splice(i, 1);
+      if (it.type === "pkt") { lives--; shake = .25; flash = .2; SFX.play("miss"); }
+    }
+  }
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 340 * dt; p.l -= dt * 1.6; if (p.l <= 0) parts.splice(i, 1); }
+  shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
+  if (lives <= 0) end();
+}
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function drawPacket(it){
+  const w = it.s * 2.9, h = it.s * 1.7;
+  ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.rot) * .2);
+  ctx.fillStyle = it.c; rr(-w/2, -h/2, w, h, 8); ctx.fill();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.font = "700 12px 'Golos Text', system-ui, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(it.k, 0, 1);
+  ctx.restore();
+}
+function drawVirus(it){
+  ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.rot);
+  ctx.strokeStyle = C.laser; ctx.fillStyle = C.laser; ctx.lineWidth = 3;
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * it.s, Math.sin(a) * it.s); ctx.lineTo(Math.cos(a) * (it.s + 7), Math.sin(a) * (it.s + 7)); ctx.stroke();
+    ctx.beginPath(); ctx.arc(Math.cos(a) * (it.s + 8), Math.sin(a) * (it.s + 8), 3.2, 0, 6.283); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, 0, it.s, 0, 6.283); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-4.5, -2, 3.2, 0, 6.283); ctx.arc(4.5, -2, 3.2, 0, 6.283); ctx.fill();
+  ctx.restore();
+}
+function heart(x, y, s, fill){
+  ctx.beginPath(); ctx.moveTo(x, y + s * .35);
+  ctx.bezierCurveTo(x - s, y - s * .35, x - s * .45, y - s, x, y - s * .45);
+  ctx.bezierCurveTo(x + s * .45, y - s, x + s, y - s * .35, x, y + s * .35);
+  ctx.fillStyle = fill; ctx.fill();
+}
+function drawLife(it){
+  ctx.save(); ctx.translate(it.x, it.y);
+  ctx.beginPath(); ctx.arc(0, 0, it.s + 3, 0, 6.283); ctx.fillStyle = "#e6e9ed"; ctx.fill();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.stroke();
+  heart(0, 3, 10, C.laser); ctx.restore();
+}
+function draw(){
+  if (!W) return;
+  if (!player) reset();
+  ctx.save();
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  if (shake > 0) ctx.translate((Math.random() - .5) * 12 * shake, (Math.random() - .5) * 12 * shake);
+  ctx.strokeStyle = "rgba(255,255,255,.045)"; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+  if (flash > 0) { ctx.fillStyle = `rgba(226,101,79,${flash * .5})`; ctx.fillRect(-20, -20, W + 40, H + 40); }
+
+  items.forEach(it => it.type === "pkt" ? drawPacket(it) : it.type === "virus" ? drawVirus(it) : drawLife(it));
+  parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.l); ctx.fillStyle = p.c; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); });
+  ctx.globalAlpha = 1;
+
+  // игрок: спектральная призма-щит
+  const py = H - 40, pw = player.w, x0 = player.x - pw/2;
+  ctx.shadowColor = "rgba(233,162,59,.45)"; ctx.shadowBlur = 16;
+  ctx.fillStyle = C.wheat; rr(x0, py, pw, 12, 6); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // счёт, рекорд, уровень, жизни
+  const t = L();
+  ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillStyle = "#fff";
+  ctx.font = "700 26px 'Golos Text', system-ui, sans-serif"; ctx.fillText(score, 18, 14);
+  ctx.font = "500 13px 'Golos Text', system-ui, sans-serif"; ctx.globalAlpha = .75;
+  ctx.fillText(`${t.best}: ${Math.max(best, score)}`, 18, 46);
+  ctx.textAlign = "right"; ctx.fillText(`${t.lvl} ${level}`, W - 18, 46); ctx.globalAlpha = 1;
+  for (let i = 0; i < 3; i++) heart(W - 26 - i * 28, 28, 11, i < lives ? C.laser : "rgba(255,255,255,.2)");
+  ctx.restore();
+}
+function loop(t){
+  if (!running) return;
+  const dt = Math.min((t - last) / 1000, .05); last = t;
+  if (visible && !document.hidden) update(dt);
+  draw();
+  if (running) requestAnimationFrame(loop);
+}
+function start(){
+  reset(); running = true; ov.hidden = true; cv.classList.add("playing");
+  last = performance.now(); requestAnimationFrame(loop);
+}
+function end(){
+  running = false; cv.classList.remove("playing"); SFX.play("over");
+  const rec = score > best && score > 0;
+  if (score > best) { best = score; try { localStorage.setItem("netBest", best); } catch (e) {} }
+  ovTitle.dataset.t = rec ? "newBest" : "over";
+  ovText.removeAttribute("data-t");
+  ovText.innerHTML = `<span data-t="score"></span>: <b>${score}</b><br><span data-t="best"></span>: <b>${best}</b>`;
+  btn.dataset.t = "again";
+  setLang(document.documentElement.lang);
+  ov.hidden = false; draw(); btn.focus({preventScroll:true});
+}
+btn.onclick = start;
+function aim(e){ if (!running) return; const r = cv.getBoundingClientRect(); player.tx = e.clientX - r.left; }
+cv.addEventListener("pointermove", aim);
+cv.addEventListener("pointerdown", aim);
+addEventListener("keydown", e => { if (running && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { keys[e.key] = true; e.preventDefault(); } });
+addEventListener("keyup", e => { keys[e.key] = false; });
+new IntersectionObserver(es => visible = es[0].isIntersecting, {threshold:.25}).observe(cv);
+document.addEventListener("langchange", () => { if (!running) draw(); });
+new ResizeObserver(size).observe(cv);
+document.fonts && document.fonts.ready.then(() => { if (!running) draw(); });
+})();
+
+</script>
+<script>
+
+/* =====================================================================
+   2D-ПЕРСОНАЖ (SVG): следит взглядом, моргает, печатает, говорит, машет
+   ===================================================================== */
+(() => {
+  const sv = document.getElementById("avatar"); if (!sv) return;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const g = id => document.getElementById(id);
+  const head = g("avHead"), body = g("avBody"), brows = g("avBrows"), mouth = g("avMouth"), smile = g("avSmile");
+  const eyes = [g("avEyeL"), g("avEyeR")], balls = eyes.map(e => e.querySelector(".ball"));
+  const armL = g("avArmL"), armR = g("avArmR"), wave = g("avWave"), up = g("avUp"), fore = g("avFore"), dots = g("avDots");
+  const leds = [...sv.querySelectorAll(".led")];
+  const st = {talk:false, think:false, wave:0, nod:0, shake:0, laugh:0, blink:0, nextBlink:1.5, lastMove:-10, gx:0, gy:0, roll:0};
+  const ptr = {x:0, y:0};
+  let t0 = performance.now(), last = t0;
+  // на узком экране кадр ближе: кружка и роутер уходят за край, персонаж крупнее
+  const fit = () => sv.setAttribute("viewBox", sv.parentElement.clientWidth < 440 ? "108 38 264 224" : "18 34 444 248");
+  new ResizeObserver(fit).observe(sv.parentElement); fit();
+
+  addEventListener("pointermove", e => {
+    const r = sv.getBoundingClientRect();
+    ptr.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth * .4)));
+    ptr.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * .38)) / (innerHeight * .4)));
+    st.lastMove = (performance.now() - t0) / 1000;
+  }, {passive:true});
+
+  const ease = (a, b, k) => a + (b - a) * k;
+  function frame(now){
+    const dt = Math.min((now - last) / 1000, .05), t = (now - t0) / 1000; last = now;
+    const k = 1 - Math.pow(.002, dt);
+    const idle = t - st.lastMove > 3.5 && !st.talk && !st.think;
+    let tx, ty;
+    if (st.think) { tx = .7; ty = -.9; }
+    else if (st.talk) { tx = ptr.x * .35; ty = ptr.y * .25; }
+    else if (idle) { tx = Math.sin(t * .5) * .15; ty = .95; }                  // смотрит в ноутбук
+    else { tx = ptr.x; ty = ptr.y; }
+    st.gx = ease(st.gx, tx, k * 3); st.gy = ease(st.gy, ty, k * 3);
+    st.roll = ease(st.roll, st.think ? 7 : 0, k * 3);
+    let nod = 0, shake = 0, bob = 0;
+    if (st.nod > 0) { st.nod -= dt; nod = Math.sin(st.nod * 18) * 4 * Math.min(1, st.nod * 3); }
+    if (st.shake > 0) { st.shake -= dt; shake = Math.sin(st.shake * 20) * 6 * Math.min(1, st.shake * 3); }
+    if (st.laugh > 0) { st.laugh -= dt; bob = Math.abs(Math.sin(t * 20)) * -2.5; }
+    const breath = RM ? 0 : Math.sin(t * 1.7);
+    head.setAttribute("transform", `translate(${st.gx * 5} ${st.gy * 3 + nod + bob + breath * .6}) rotate(${st.gx * 4 + st.roll + shake} 240 172)`);
+    body.setAttribute("transform", `translate(240 258) scale(1 ${1 + breath * .007}) translate(-240 -258)`);
+    // глаза: зрачки, моргание, прищур при смехе
+    if (t > st.nextBlink) { st.blink = .13; st.nextBlink = t + 2.2 + Math.random() * 3; }
+    st.blink = Math.max(0, st.blink - dt);
+    const ry = st.blink > 0 ? .7 : st.laugh > 0 ? 1.6 : 5.6;
+    eyes.forEach((e, i) => { e.setAttribute("transform", `translate(${st.gx * 3.5} ${st.gy * 2.6})`); balls[i].setAttribute("ry", ry); });
+    brows.setAttribute("transform", `translate(0 ${st.think ? -4 : st.talk ? -Math.abs(Math.sin(t * 5)) * 1.2 : 0})`);
+    // рот
+    const talking = st.talk || st.laugh > 0;
+    const open = st.laugh > 0 ? 5 + Math.abs(Math.sin(t * 22)) * 2 : st.talk ? 1.5 + Math.abs(Math.sin(t * 17) * Math.sin(t * 7.3)) * 5.5 : 1;
+    mouth.setAttribute("ry", open.toFixed(2)); mouth.setAttribute("opacity", talking ? 1 : 0); smile.setAttribute("opacity", talking ? 0 : 1);
+    // руки: печатает, когда свободен
+    const typing = !RM && !st.talk && st.wave <= 0;
+    const sp = idle ? 15 : 6, am = typing ? (idle ? 1.8 : .7) : 0;
+    armL.setAttribute("transform", `translate(0 ${Math.sin(t * sp) * am})`);
+    armR.setAttribute("transform", `translate(0 ${Math.sin(t * sp + 2) * am})`);
+    // приветствие правой рукой
+    if (st.wave > 0) {
+      st.wave -= dt;
+      const w = Math.max(0, Math.min(1, st.wave * 3, (2.2 - st.wave) * 4));
+      wave.setAttribute("opacity", 1); armR.setAttribute("opacity", 0);
+      up.setAttribute("transform", `rotate(${-150 * w} 312 202)`);
+      fore.setAttribute("transform", `rotate(${(-95 + Math.sin(t * 11) * 20) * w} 318 250)`);
+    } else { wave.setAttribute("opacity", 0); armR.setAttribute("opacity", 1); }
+    // точки «думаю»
+    dots.setAttribute("opacity", st.think ? 1 : 0);
+    if (st.think) [...dots.children].forEach((c, i) => c.setAttribute("opacity", .35 + .65 * ((Math.floor(t * 3) % 3) === i)));
+    // индикаторы роутера
+    if (Math.floor(t * 8) !== frame.tick) { frame.tick = Math.floor(t * 8); leds.forEach((l, i) => l.setAttribute("opacity", i === 0 || Math.random() > .3 ? 1 : .15)); }
+  }
+  let running = false, visible = true;
+  function loop(now){ if (!visible || document.hidden) { running = false; return; } frame(now); requestAnimationFrame(loop); }
+  function start(){ if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(sv);
+  document.addEventListener("visibilitychange", () => !document.hidden && start());
+
+  window.Avatar = {
+    talk(on){ st.talk = on; },
+    think(on){ st.think = on; },
+    wave(){ if (!RM) st.wave = 2.2; },
+    mood(m){ if (RM) return; if (m === "wave") st.wave = 2.2; if (m === "nod") st.nod = .6; if (m === "shake") st.shake = .6; if (m === "laugh") st.laugh = .9; }
+  };
+  start();
+  setTimeout(() => Avatar.wave(), 600);
+})();
+
+</script>
+</body>
+</html>
