@@ -144,6 +144,21 @@ h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
 #overlay p{max-width:36ch;color:#c4cad3}
 
 /* анонимное сообщение */
+.chat{max-width:720px;display:grid;gap:12px}
+.chat-log{height:min(52vh,420px);overflow-y:auto;border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.chat-empty{margin:auto;color:var(--dim);font-size:15px;text-align:center;max-width:32ch}
+.cmsg{max-width:88%;padding:9px 13px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
+.cmsg b{font-weight:600;font-size:14px;color:var(--cyan)}
+.cmsg time{font-size:12px;color:var(--dim);margin-left:8px}
+.cmsg p{margin:3px 0 0;font-size:15.5px;line-height:1.5;white-space:pre-wrap}
+.cmsg.own{align-self:flex-end;border-color:rgba(233,162,59,.55);background:var(--amber-soft)}
+.cmsg.own b{color:var(--amber)}
+.cmsg.own b::after{content:"✓";margin-left:5px;font-size:12px}
+.chat-form{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px}
+.chat-form input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;font-size:15.5px;padding:12px 14px}
+.chat-form input:focus{outline:none;border-color:var(--amber)}
+.chat-form input::placeholder{color:var(--dim)}
+@media (max-width:620px){.chat-form{grid-template-columns:1fr auto}.chat-form #chatName{grid-column:1/-1}}
 .anon{max-width:720px;display:grid;gap:12px}
 .anon-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
 .anon-kinds button{font:500 13.5px var(--font);padding:7px 13px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
@@ -314,6 +329,7 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
       <a href="#projects" data-t="navProj"></a>
       <a href="#lab" data-t="navLab"></a>
       <a href="#play" data-t="navGame"></a>
+      <a href="#chat" data-t="navChat"></a>
       <a href="#anon" data-t="navAnon"></a>
       <a href="#contact" class="needs-contact" data-t="navCont"></a>
     </div>
@@ -665,6 +681,25 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
     </div>
   </section>
 
+  <section class="sec" id="chat">
+    <div class="wrap sec-grid">
+      <h2 data-t="chatH"></h2>
+      <div>
+        <p class="intro" data-t="chatP"></p>
+        <div class="chat">
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm" novalidate>
+            <input id="chatName" maxlength="24" autocomplete="nickname" data-tp="chatName" data-ta="chatName">
+            <input id="chatMsg" maxlength="500" autocomplete="off" data-tp="chatMsg" data-ta="chatMsg">
+            <button class="btn btn-primary" id="chatSend" data-t="chatSend"></button>
+          </form>
+          <p class="anon-status" id="chatStatus" role="status"></p>
+          <p class="note" data-t="chatNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="anon">
     <div class="wrap sec-grid">
       <h2 data-t="anonH"></h2>
@@ -948,6 +983,7 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     if (e.msg) target = {url:u.origin + u.pathname.replace(/\/viewform.*$/, "/formResponse"), ...e}; } } catch (err) {}
   /* Telegram: адрес вашего Cloudflare Worker (см. SETUP-TELEGRAM.md). Пусто = временно через Google Форму */
   const NOTIFY = "https://nurbek-notify.nurbektema1.workers.dev";
+  window.NOTIFY_URL = NOTIFY;
   const deliver = async (text, type) => {
     if (NOTIFY) {
       try {
@@ -1020,6 +1056,77 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
   });
   document.getElementById("anonAgain").addEventListener("click", () => { done.hidden = true; form.hidden = false; say(""); msg.focus(); });
   document.addEventListener("langchange", () => { if (status.textContent) say(""); });
+})();
+</script>
+<script>
+/* =====================================================================
+   АШЫҚ ЧАТ: кез келген адам аты-жөнімен жаза алады; «Нұрбек» атынан тек Telegram арқылы жазылады
+   ===================================================================== */
+(() => {
+  const TR = {
+    kk:{navChat:"Чат",chatH:"Чат",chatP:"Кез келген нәрсені жазыңыз. Аты-жөніңіз барлығына көрінеді. Мен кірген кезде осында жауап беремін.",
+      chatName:"Атыңыз",chatMsg:"Хабарлама жазыңыз…",chatSend:"Жіберу",chatEmpty:"Әзірге хабарлама жоқ. Бірінші болып жазыңыз.",
+      chatNote:"Хабарламалар барлығына көрінеді. Жеке деректеріңізді жазбаңыз.",chatNeedName:"Алдымен атыңызды жазыңыз.",chatNeedMsg:"Хабарлама бос.",
+      chatBadName:"Бұл атты қолдануға болмайды, басқа ат жазыңыз.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз."},
+    ru:{navChat:"Чат",chatH:"Чат",chatP:"Пишите что угодно. Ваше имя видно всем. Когда я захожу, отвечаю здесь.",
+      chatName:"Ваше имя",chatMsg:"Напишите сообщение…",chatSend:"Отправить",chatEmpty:"Пока нет сообщений. Напишите первым.",
+      chatNote:"Сообщения видны всем. Не пишите личные данные.",chatNeedName:"Сначала введите имя.",chatNeedMsg:"Сообщение пустое.",
+      chatBadName:"Это имя использовать нельзя, выберите другое.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже."},
+    en:{navChat:"Chat",chatH:"Chat",chatP:"Write anything. Your name is visible to everyone. When I’m around, I reply here.",
+      chatName:"Your name",chatMsg:"Write a message…",chatSend:"Send",chatEmpty:"No messages yet. Be the first to write.",
+      chatNote:"Messages are public. Please don’t share personal data.",chatNeedName:"Enter your name first.",chatNeedMsg:"The message is empty.",
+      chatBadName:"That name can’t be used, please pick another.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later."}
+  };
+  Object.keys(TR).forEach(k => Object.assign(T[k], TR[k]));
+  const API = (window.NOTIFY_URL || "").replace(/\/$/, "");
+  const log = document.getElementById("chatLog"), form = document.getElementById("chatForm"), nameIn = document.getElementById("chatName"),
+        msgIn = document.getElementById("chatMsg"), send = document.getElementById("chatSend"), status = document.getElementById("chatStatus");
+  const L = () => T[document.documentElement.lang] || T.kk;
+  const say = (k, err) => { status.textContent = k ? L()[k] : ""; status.classList.toggle("err", !!err); };
+  try { nameIn.value = localStorage.getItem("chatName") || ""; } catch (x) {}
+  let sig = "", failed = 0;
+  const hhmm = t => new Date(t).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  function draw(list) {
+    const key = list.map(m => m.id).join(",");
+    if (key === sig) return; sig = key;
+    const near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    log.textContent = "";
+    if (!list.length) { const e = document.createElement("p"); e.className = "chat-empty"; e.dataset.t = "chatEmpty"; e.textContent = L().chatEmpty; log.appendChild(e); return; }
+    list.forEach(m => {
+      const d = document.createElement("div"); d.className = "cmsg" + (m.owner ? " own" : "");
+      const b = document.createElement("b"); b.textContent = m.name;
+      const t = document.createElement("time"); t.textContent = hhmm(m.t);
+      const p = document.createElement("p"); p.textContent = m.text;
+      const h = document.createElement("div"); h.append(b, t); d.append(h, p); log.appendChild(d);
+    });
+    if (near || list.length === 1) log.scrollTop = log.scrollHeight;
+  }
+  async function pull() {
+    if (!API || document.hidden) return;
+    try { const r = await fetch(API + "/chat"); const j = await r.json(); if (j.ok) { draw(j.messages); failed = 0; if (status.dataset.load) { say(""); delete status.dataset.load; } } else throw 0; }
+    catch (x) { if (++failed === 3) { say("chatLoadErr", true); status.dataset.load = 1; } }
+  }
+  if (!API) { say("chatOff", true); }
+  pull(); setInterval(pull, 5000); document.addEventListener("visibilitychange", pull);
+  document.addEventListener("langchange", () => { say(""); sig = ""; pull(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = nameIn.value.trim(), text = msgIn.value.trim();
+    if (!API) { say("chatOff", true); return; }
+    if (!name) { say("chatNeedName", true); nameIn.focus(); return; }
+    if (!text) { say("chatNeedMsg", true); msgIn.focus(); return; }
+    send.disabled = true; say("");
+    try {
+      const r = await fetch(API + "/chat", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({name, text})});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { try { localStorage.setItem("chatName", name); } catch (x) {} msgIn.value = ""; sig = ""; await pull(); log.scrollTop = log.scrollHeight; msgIn.focus(); }
+      else if (j.error === "name") say("chatBadName", true);
+      else if (j.error === "rate" || r.status === 429) say("chatRate", true);
+      else if (j.error === "kv") say("chatOff", true);
+      else say("chatErr", true);
+    } catch (x) { say("chatErr", true); }
+    finally { send.disabled = false; }
+  });
 })();
 </script>
 <script>
