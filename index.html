@@ -165,6 +165,15 @@ h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
 .gal-more p{margin:0;color:var(--mute);font-size:15px;max-width:44ch}
 .chat{max-width:720px;display:grid;gap:12px}
 .chat-log{height:min(52vh,420px);overflow-y:auto;border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.admin{border:1px solid rgba(233,162,59,.45);border-radius:12px;background:rgba(233,162,59,.05);padding:14px;display:grid;gap:10px}
+.admin[hidden]{display:none}
+.admin-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.admin-list{max-height:340px;overflow-y:auto;display:grid;gap:8px}
+.arow{border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--bg);display:grid;gap:4px;font-size:14px;overflow-wrap:anywhere}
+.arow .who b{color:var(--cyan)}.arow .who a{color:var(--amber)}.arow .who small{color:var(--dim)}
+.arow p{margin:0;color:#c4cad3;white-space:pre-wrap}
+.arow .acts{display:flex;gap:14px}
+.arow.banned{opacity:.6}
 .chat-empty{margin:auto;color:var(--dim);font-size:15px;text-align:center;max-width:32ch}
 .cmsg{max-width:88%;padding:9px 13px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
 .cmsg b{font-weight:600;font-size:14px;color:var(--cyan)}
@@ -742,7 +751,11 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
             <p data-t="chatLoginP"></p>
             <div id="chatWidget"></div>
           </div>
-          <p class="chat-who" id="chatWho" hidden><span id="chatWhoName"></span> <button type="button" class="linkbtn" id="chatOut" data-t="chatOut"></button> <button type="button" class="linkbtn" id="chatClear" hidden data-t="chatClear"></button></p>
+          <p class="chat-who" id="chatWho" hidden><span id="chatWhoName"></span> <button type="button" class="linkbtn" id="chatOut" data-t="chatOut"></button> <button type="button" class="linkbtn" id="chatClear" hidden data-t="chatClear"></button> <button type="button" class="linkbtn" id="adminBtn" hidden data-t="adminOpen"></button></p>
+          <div class="admin" id="adminPanel" hidden>
+            <div class="admin-head"><b data-t="adminH"></b><span class="note" id="adminCount"></span></div>
+            <div class="admin-list" id="adminList"></div>
+          </div>
           <form class="chat-form" id="chatForm" novalidate hidden>
             <input id="chatMsg" maxlength="500" autocomplete="off" data-tp="chatMsg" data-ta="chatMsg">
             <button class="btn btn-primary" id="chatSend" data-t="chatSend"></button>
@@ -1124,15 +1137,15 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     kk:{navChat:"Чат",chatH:"Чат",chatP:"Жазу үшін Telegram арқылы кіресіз: аты-жөніңіз бен username-іңіз барлығына көрінеді. Мен кірген кезде осында жауап беремін.",
       chatLoginP:"Чатқа жазу үшін Telegram арқылы кіріңіз. Менің сайтыма құпия сөзіңіз берілмейді.",chatMsg:"Хабарлама жазыңыз…",chatSend:"Жіберу",chatEmpty:"Әзірге хабарлама жоқ.",
       chatNote:"Хабарламалар мен атыңыз барлығына көрінеді. Жеке деректеріңізді жазбаңыз.",chatWho:"Сіз:",chatOut:"Шығу",chatNeedMsg:"Хабарлама бос.",
-      chatRelogin:"Кіру мерзімі өтті. Қайта кіріңіз.",chatBan:"Сізге чатқа жазуға рұқсат жоқ.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз.",chatClear:"Чатты тазалау",chatClearSure:"Растау: барлығы өшеді",chatCleared:"Чат тазаланды."},
+      chatRelogin:"Кіру мерзімі өтті. Қайта кіріңіз.",chatBan:"Сізге чатқа жазуға рұқсат жоқ.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз.",adminOpen:"Админ панель",adminH:"Админ панель: қатысушылар",adminClose:"Панельді жабу",adminNone:"қатысушы жоқ",adminDel:"Өшіру",adminBan:"Бұғаттау",adminUnban:"Бұғаттан шығару",adminBanned:"бұғатталған",chatClear:"Чатты тазалау",chatClearSure:"Растау: барлығы өшеді",chatCleared:"Чат тазаланды."},
     ru:{navChat:"Чат",chatH:"Чат",chatP:"Чтобы писать, войдите через Telegram: ваше имя и username видны всем. Когда я захожу, отвечаю здесь.",
       chatLoginP:"Войдите через Telegram, чтобы писать в чат. Пароль мне не передаётся.",chatMsg:"Напишите сообщение…",chatSend:"Отправить",chatEmpty:"Пока нет сообщений.",
       chatNote:"Сообщения и ваше имя видны всем. Не пишите личные данные.",chatWho:"Вы:",chatOut:"Выйти",chatNeedMsg:"Сообщение пустое.",
-      chatRelogin:"Срок входа истёк. Войдите снова.",chatBan:"Вам нельзя писать в чат.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже.",chatClear:"Очистить чат",chatClearSure:"Подтвердить: всё удалится",chatCleared:"Чат очищен."},
+      chatRelogin:"Срок входа истёк. Войдите снова.",chatBan:"Вам нельзя писать в чат.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже.",adminOpen:"Админ-панель",adminH:"Админ-панель: участники",adminClose:"Закрыть панель",adminNone:"пока никого",adminDel:"Удалить",adminBan:"Заблокировать",adminUnban:"Разблокировать",adminBanned:"заблокирован",chatClear:"Очистить чат",chatClearSure:"Подтвердить: всё удалится",chatCleared:"Чат очищен."},
     en:{navChat:"Chat",chatH:"Chat",chatP:"Sign in with Telegram to write: your name and username are visible to everyone. When I’m around, I reply here.",
       chatLoginP:"Sign in with Telegram to write in the chat. No password is shared with me.",chatMsg:"Write a message…",chatSend:"Send",chatEmpty:"No messages yet.",
       chatNote:"Messages and your name are public. Please don’t share personal data.",chatWho:"You:",chatOut:"Sign out",chatNeedMsg:"The message is empty.",
-      chatRelogin:"Your sign-in expired. Please sign in again.",chatBan:"You can’t write in the chat.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later.",chatClear:"Clear chat",chatClearSure:"Confirm: everything is deleted",chatCleared:"Chat cleared."}
+      chatRelogin:"Your sign-in expired. Please sign in again.",chatBan:"You can’t write in the chat.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later.",adminOpen:"Admin panel",adminH:"Admin panel: participants",adminClose:"Close panel",adminNone:"nobody yet",adminDel:"Delete",adminBan:"Ban",adminUnban:"Unban",adminBanned:"banned",chatClear:"Clear chat",chatClearSure:"Confirm: everything is deleted",chatCleared:"Chat cleared."}
   };
   Object.keys(TR).forEach(k => Object.assign(T[k], TR[k]));
   const API = (window.NOTIFY_URL || "").replace(/\/$/, "");
@@ -1149,17 +1162,46 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
   const clearB = $("chatClear"); let clearT = 0;
   async function checkOwner(me) {
     const tok = getTok();
-    if (!me || !tok) { isOwner = false; ownerTok = ""; clearB.hidden = true; return; }
-    if (ownerTok === tok) { clearB.hidden = !isOwner; return; }
+    if (!me || !tok) { isOwner = false; ownerTok = ""; clearB.hidden = true; adminB.hidden = true; panel.hidden = true; clearInterval(adminTimer); return; }
+    if (ownerTok === tok) { clearB.hidden = !isOwner; adminB.hidden = !isOwner; return; }
     ownerTok = tok;
     try { const r = await fetch(API + "/whoami", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:tok})}); const j = await r.json(); isOwner = !!(j && j.owner); } catch (x) { isOwner = false; ownerTok = ""; }
-    clearB.hidden = !isOwner;
+    clearB.hidden = !isOwner; adminB.hidden = !isOwner; if (!isOwner) { panel.hidden = true; clearInterval(adminTimer); }
   }
+  /* --- админ панель (тек иесі): аты, @username, ID, бұғаттау --- */
+  const adminB = $("adminBtn"), panel = $("adminPanel"), alist = $("adminList"), acount = $("adminCount");
+  const post = (path, o) => fetch(API + path, {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:getTok(), ...o})}).then(r => r.json());
+  let adminTimer = 0;
+  function btn(label, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "linkbtn"; b.textContent = label; b.onclick = fn; return b; }
+  async function adminLoad() {
+    try {
+      const j = await post("/admin/chat", {}); if (!j.ok) { panel.hidden = true; return; }
+      acount.textContent = String(j.messages.length); alist.replaceChildren();
+      if (!j.messages.length) { const e = document.createElement("p"); e.className = "chat-empty"; e.textContent = L().adminNone; alist.appendChild(e); return; }
+      j.messages.slice().reverse().forEach(m => {
+        const r = document.createElement("div"); r.className = "arow" + (m.banned ? " banned" : "");
+        const w = document.createElement("div"); w.className = "who";
+        const n = document.createElement("b"); n.textContent = m.name; w.appendChild(n);
+        if (m.u) { w.append(" "); const a = document.createElement("a"); a.href = "https://t.me/" + encodeURIComponent(m.u); a.target = "_blank"; a.rel = "noopener"; a.textContent = "@" + m.u; w.appendChild(a); }
+        const sm = document.createElement("small"); sm.textContent = (m.uid ? " · ID " + m.uid : "") + " · " + new Date(m.t).toLocaleString() + (m.banned ? " · " + L().adminBanned : ""); w.appendChild(sm);
+        const p = document.createElement("p"); p.textContent = m.text;
+        const acts = document.createElement("div"); acts.className = "acts";
+        acts.appendChild(btn(L().adminDel, async () => { await post("/admin/del", {id:m.id}); sig = ""; adminLoad(); pull(); }));
+        if (m.uid && !m.owner) acts.appendChild(btn(m.banned ? L().adminUnban : L().adminBan, async () => { await post("/admin/ban", {uid:m.uid, on:!m.banned}); adminLoad(); }));
+        r.append(w, p, acts); alist.appendChild(r);
+      });
+    } catch (x) {}
+  }
+  function adminToggle(open) {
+    panel.hidden = !open; adminB.textContent = open ? L().adminClose : L().adminOpen; clearInterval(adminTimer);
+    if (open) { adminLoad(); adminTimer = setInterval(adminLoad, 6000); }
+  }
+  adminB.addEventListener("click", () => adminToggle(panel.hidden));
   clearB.addEventListener("click", async () => {
     if (!clearB.dataset.sure) { clearB.dataset.sure = "1"; clearB.textContent = L().chatClearSure; clearT = setTimeout(() => { delete clearB.dataset.sure; clearB.textContent = L().chatClear; }, 4000); return; }
     clearTimeout(clearT); delete clearB.dataset.sure; clearB.textContent = L().chatClear;
     try { const r = await fetch(API + "/chat/clear", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:getTok()})}); const j = await r.json();
-      if (j && j.ok) { sig = ""; await pull(); say("chatCleared"); } else say("chatErr", true); } catch (x) { say("chatErr", true); }
+      if (j && j.ok) { sig = ""; await pull(); say("chatCleared"); if (!panel.hidden) adminLoad(); } else say("chatErr", true); } catch (x) { say("chatErr", true); }
   });
   function view() {
     const me = API && TG_BOT ? info() : null;
@@ -1183,7 +1225,7 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     list.forEach(m => {
       const d = document.createElement("div"); d.className = "cmsg" + (m.owner ? " own" : "");
       const b = document.createElement("b"); b.textContent = m.name;
-      const t = document.createElement("time"); t.textContent = (m.u && !m.owner ? "@" + m.u + " · " : "") + hhmm(m.t);
+      const t = document.createElement("time"); t.textContent = hhmm(m.t);
       const p = document.createElement("p"); p.textContent = m.text;
       const h = document.createElement("div"); h.append(b, t); d.append(h, p); log.appendChild(d);
     });
