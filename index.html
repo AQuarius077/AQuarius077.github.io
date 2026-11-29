@@ -146,8 +146,8 @@ h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
 
 /* анонимное сообщение */
 .gal{max-width:820px;display:grid;gap:12px}
-.gal-stage{position:relative;aspect-ratio:3/2;border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden;display:grid;place-items:center}
-.gal-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#0a0d11}
+.gal-stage{position:relative;min-height:220px;border:1px solid var(--line2);border-radius:12px;background:#0a0d11;overflow:hidden;display:grid;place-items:center}
+.gal-stage img{display:block;width:auto;height:auto;max-width:100%;max-height:min(78vh,760px);margin:auto}
 .gal-stage .gal-empty{color:var(--dim);font-size:15px;padding:20px;text-align:center}
 .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(15,18,22,.78);color:var(--text);font-size:20px;cursor:pointer}
 .gal-nav:hover{border-color:var(--amber);color:var(--amber)}
@@ -740,7 +740,7 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
             <p data-t="chatLoginP"></p>
             <div id="chatWidget"></div>
           </div>
-          <p class="chat-who" id="chatWho" hidden><span id="chatWhoName"></span> <button type="button" class="linkbtn" id="chatOut" data-t="chatOut"></button></p>
+          <p class="chat-who" id="chatWho" hidden><span id="chatWhoName"></span> <button type="button" class="linkbtn" id="chatOut" data-t="chatOut"></button> <button type="button" class="linkbtn" id="chatClear" hidden data-t="chatClear"></button></p>
           <form class="chat-form" id="chatForm" novalidate hidden>
             <input id="chatMsg" maxlength="500" autocomplete="off" data-tp="chatMsg" data-ta="chatMsg">
             <button class="btn btn-primary" id="chatSend" data-t="chatSend"></button>
@@ -1122,15 +1122,15 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     kk:{navChat:"Чат",chatH:"Чат",chatP:"Жазу үшін Telegram арқылы кіресіз: аты-жөніңіз бен username-іңіз барлығына көрінеді. Мен кірген кезде осында жауап беремін.",
       chatLoginP:"Чатқа жазу үшін Telegram арқылы кіріңіз. Менің сайтыма құпия сөзіңіз берілмейді.",chatMsg:"Хабарлама жазыңыз…",chatSend:"Жіберу",chatEmpty:"Әзірге хабарлама жоқ.",
       chatNote:"Хабарламалар мен атыңыз барлығына көрінеді. Жеке деректеріңізді жазбаңыз.",chatWho:"Сіз:",chatOut:"Шығу",chatNeedMsg:"Хабарлама бос.",
-      chatRelogin:"Кіру мерзімі өтті. Қайта кіріңіз.",chatBan:"Сізге чатқа жазуға рұқсат жоқ.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз."},
+      chatRelogin:"Кіру мерзімі өтті. Қайта кіріңіз.",chatBan:"Сізге чатқа жазуға рұқсат жоқ.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз.",chatClear:"Чатты тазалау",chatClearSure:"Растау: барлығы өшеді",chatCleared:"Чат тазаланды."},
     ru:{navChat:"Чат",chatH:"Чат",chatP:"Чтобы писать, войдите через Telegram: ваше имя и username видны всем. Когда я захожу, отвечаю здесь.",
       chatLoginP:"Войдите через Telegram, чтобы писать в чат. Пароль мне не передаётся.",chatMsg:"Напишите сообщение…",chatSend:"Отправить",chatEmpty:"Пока нет сообщений.",
       chatNote:"Сообщения и ваше имя видны всем. Не пишите личные данные.",chatWho:"Вы:",chatOut:"Выйти",chatNeedMsg:"Сообщение пустое.",
-      chatRelogin:"Срок входа истёк. Войдите снова.",chatBan:"Вам нельзя писать в чат.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже."},
+      chatRelogin:"Срок входа истёк. Войдите снова.",chatBan:"Вам нельзя писать в чат.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже.",chatClear:"Очистить чат",chatClearSure:"Подтвердить: всё удалится",chatCleared:"Чат очищен."},
     en:{navChat:"Chat",chatH:"Chat",chatP:"Sign in with Telegram to write: your name and username are visible to everyone. When I’m around, I reply here.",
       chatLoginP:"Sign in with Telegram to write in the chat. No password is shared with me.",chatMsg:"Write a message…",chatSend:"Send",chatEmpty:"No messages yet.",
       chatNote:"Messages and your name are public. Please don’t share personal data.",chatWho:"You:",chatOut:"Sign out",chatNeedMsg:"The message is empty.",
-      chatRelogin:"Your sign-in expired. Please sign in again.",chatBan:"You can’t write in the chat.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later."}
+      chatRelogin:"Your sign-in expired. Please sign in again.",chatBan:"You can’t write in the chat.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later.",chatClear:"Clear chat",chatClearSure:"Confirm: everything is deleted",chatCleared:"Chat cleared."}
   };
   Object.keys(TR).forEach(k => Object.assign(T[k], TR[k]));
   const API = (window.NOTIFY_URL || "").replace(/\/$/, "");
@@ -1143,11 +1143,27 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
   const takeHash = () => { try { const m = location.hash.match(/^#tg=([\w.-]+)/); if (m) { localStorage.setItem("chatTok", m[1]); history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { view(); $("chat").scrollIntoView(); }, 300); } } catch (x) {} };
   const getTok = () => { try { return localStorage.getItem("chatTok") || ""; } catch (x) { return ""; } };
   const info = () => { try { const b = getTok().split(".")[0].replace(/-/g, "+").replace(/_/g, "/"); const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)))); return j.exp > Date.now() ? j : null; } catch (x) { return null; } };
-  let widgetOn = false;
+  let widgetOn = false, isOwner = false, ownerTok = "";
+  const clearB = $("chatClear"); let clearT = 0;
+  async function checkOwner(me) {
+    const tok = getTok();
+    if (!me || !tok) { isOwner = false; ownerTok = ""; clearB.hidden = true; return; }
+    if (ownerTok === tok) { clearB.hidden = !isOwner; return; }
+    ownerTok = tok;
+    try { const r = await fetch(API + "/whoami", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:tok})}); const j = await r.json(); isOwner = !!(j && j.owner); } catch (x) { isOwner = false; ownerTok = ""; }
+    clearB.hidden = !isOwner;
+  }
+  clearB.addEventListener("click", async () => {
+    if (!clearB.dataset.sure) { clearB.dataset.sure = "1"; clearB.textContent = L().chatClearSure; clearT = setTimeout(() => { delete clearB.dataset.sure; clearB.textContent = L().chatClear; }, 4000); return; }
+    clearTimeout(clearT); delete clearB.dataset.sure; clearB.textContent = L().chatClear;
+    try { const r = await fetch(API + "/chat/clear", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:getTok()})}); const j = await r.json();
+      if (j && j.ok) { sig = ""; await pull(); say("chatCleared"); } else say("chatErr", true); } catch (x) { say("chatErr", true); }
+  });
   function view() {
     const me = API && TG_BOT ? info() : null;
     form.hidden = !me; who.hidden = !me; loginBox.hidden = !!me || !API || !TG_BOT;
     if (me) whoName.textContent = L().chatWho + " " + me.n + (me.u ? " (@" + me.u + ")" : "");
+    checkOwner(me);
     if (!me && API && TG_BOT && !widgetOn) {
       widgetOn = true; const sc = document.createElement("script"); sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
       sc.setAttribute("data-telegram-login", TG_BOT); sc.setAttribute("data-size", "large"); sc.setAttribute("data-radius", "10"); sc.setAttribute("data-auth-url", API + "/auth"); widget.appendChild(sc);
