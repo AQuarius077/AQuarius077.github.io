@@ -23,7 +23,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--text);font:400 16.5px/1.62 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--bg)}
+body{background:transparent;color:var(--text);font:400 16.5px/1.62 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
@@ -144,6 +145,22 @@ h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
 #overlay p{max-width:36ch;color:#c4cad3}
 
 /* анонимное сообщение */
+.gal{max-width:820px;display:grid;gap:12px}
+.gal-stage{position:relative;aspect-ratio:4/3;border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden;display:grid;place-items:center}
+.gal-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#0a0d11}
+.gal-stage .gal-empty{color:var(--dim);font-size:15px;padding:20px;text-align:center}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(15,18,22,.78);color:var(--text);font-size:20px;cursor:pointer}
+.gal-nav:hover{border-color:var(--amber);color:var(--amber)}
+.gal-nav:focus-visible,.gal-th button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.gal-prev{left:10px}.gal-next{right:10px}
+.gal-cap{margin:0;color:#c4cad3;font-size:15px;min-height:1.5em;white-space:pre-line}
+.gal-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px}
+.gal-bar a{color:var(--cyan)}
+.gal-bar .linkbtn{margin-left:6px}
+.gal-th{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.gal-th button{flex:0 0 auto;width:76px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.65}
+.gal-th button[aria-current="true"]{border-color:var(--amber);opacity:1}
+.gal-th img{width:100%;height:100%;object-fit:cover;display:block}
 .chat{max-width:720px;display:grid;gap:12px}
 .chat-log{height:min(52vh,420px);overflow-y:auto;border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .chat-empty{margin:auto;color:var(--dim);font-size:15px;text-align:center;max-width:32ch}
@@ -154,11 +171,16 @@ h2{font:600 clamp(28px,3vw,40px)/1.08 var(--font);letter-spacing:-.03em}
 .cmsg.own{align-self:flex-end;border-color:rgba(233,162,59,.55);background:var(--amber-soft)}
 .cmsg.own b{color:var(--amber)}
 .cmsg.own b::after{content:"✓";margin-left:5px;font-size:12px}
-.chat-form{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px}
+.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.chat-form[hidden],.chat-login[hidden],.chat-who[hidden]{display:none}
+.chat-login{border:1px dashed var(--line2);border-radius:12px;padding:18px 18px 16px;display:grid;gap:12px;justify-items:start}
+.chat-login p{margin:0;color:#c4cad3;font-size:15.5px}
+.chat-who{margin:0;font-size:14.5px;color:var(--mute)}
+.chat-who span{color:var(--text);font-weight:500}
+.linkbtn{background:none;border:0;color:var(--amber);font:inherit;cursor:pointer;padding:0 0 0 8px;text-decoration:underline}
 .chat-form input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;font-size:15.5px;padding:12px 14px}
 .chat-form input:focus{outline:none;border-color:var(--amber)}
 .chat-form input::placeholder{color:var(--dim)}
-@media (max-width:620px){.chat-form{grid-template-columns:1fr auto}.chat-form #chatName{grid-column:1/-1}}
 .anon{max-width:720px;display:grid;gap:12px}
 .anon-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
 .anon-kinds button{font:500 13.5px var(--font);padding:7px 13px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
@@ -256,6 +278,7 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
 .kgrid span.on{outline:2px solid var(--amber);outline-offset:1px}
 
 /* =================== Плавающие кнопки, терминал, уведомление =================== */
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 .fab{position:fixed;z-index:40;bottom:18px;height:46px;min-width:46px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
   font:600 15px var(--mono);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -329,6 +352,7 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
       <a href="#projects" data-t="navProj"></a>
       <a href="#lab" data-t="navLab"></a>
       <a href="#play" data-t="navGame"></a>
+      <a href="#gallery" data-t="navGal"></a>
       <a href="#chat" data-t="navChat"></a>
       <a href="#anon" data-t="navAnon"></a>
       <a href="#contact" class="needs-contact" data-t="navCont"></a>
@@ -681,6 +705,24 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
     </div>
   </section>
 
+  <section class="sec" id="gallery" hidden>
+    <div class="wrap sec-grid">
+      <h2 data-t="galH"></h2>
+      <div>
+        <p class="intro" data-t="galP"></p>
+        <div class="gal" id="gal">
+          <div class="gal-stage" id="galStage" aria-live="polite">
+            <button class="gal-nav gal-prev" id="galPrev" type="button" data-ta="galPrev">‹</button>
+            <button class="gal-nav gal-next" id="galNext" type="button" data-ta="galNext">›</button>
+          </div>
+          <p class="gal-cap" id="galCap"></p>
+          <div class="gal-bar"><span id="galCount"></span><span><a id="galLink" target="_blank" rel="noopener" hidden data-t="galOpen"></a><button type="button" class="linkbtn" id="galSort"></button><button type="button" class="linkbtn" id="galPlay"></button></span></div>
+          <div class="gal-th" id="galTh"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="chat">
     <div class="wrap sec-grid">
       <h2 data-t="chatH"></h2>
@@ -688,8 +730,12 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
         <p class="intro" data-t="chatP"></p>
         <div class="chat">
           <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
-          <form class="chat-form" id="chatForm" novalidate>
-            <input id="chatName" maxlength="24" autocomplete="nickname" data-tp="chatName" data-ta="chatName">
+          <div class="chat-login" id="chatLogin" hidden>
+            <p data-t="chatLoginP"></p>
+            <div id="chatWidget"></div>
+          </div>
+          <p class="chat-who" id="chatWho" hidden><span id="chatWhoName"></span> <button type="button" class="linkbtn" id="chatOut" data-t="chatOut"></button></p>
+          <form class="chat-form" id="chatForm" novalidate hidden>
             <input id="chatMsg" maxlength="500" autocomplete="off" data-tp="chatMsg" data-ta="chatMsg">
             <button class="btn btn-primary" id="chatSend" data-t="chatSend"></button>
           </form>
@@ -743,6 +789,7 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
   <div class="wrap foot"><span>© <span id="year"></span> <span data-t="full"></span></span><div class="socials sm" aria-label="Social"></div><a href="#top" data-t="toTop"></a></div>
 </footer>
 
+<canvas id="space" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <p class="toast" id="toast" role="status" hidden></p>
 <button class="fab fab-sound" id="soundBtn" aria-pressed="false" aria-label="Sound">
@@ -762,10 +809,10 @@ canvas.sq{width:100%;aspect-ratio:1;border:1px solid var(--line2);border-radius:
 /* ================== КОНТАКТЫ: впишите свои между кавычками ==================
    Пустые не показываются. Если все пустые, раздел контактов скрыт. */
 const CONTACTS = {
-  telegram: "+vxtzCg-OHRsyMDQy", // то, что идёт после t.me/
-  whatsapp: "issayev01",         // имя пользователя WhatsApp (или номер без +)
-  instagram:"issayev_07",        // имя пользователя без @
-  tiktok:   "non_ti_amo",        // имя пользователя без @
+  telegram: "issayev_07", // то, что идёт после t.me/
+  whatsapp: "",                 // имя пользователя WhatsApp (или номер без +)
+  instagram:"",                 // имя пользователя без @
+  tiktok:   "",                 // имя пользователя без @
   email:    "",                  // например: name@gmail.com
   github:   "",                  // имя пользователя GitHub
   linkedin: ""                   // часть ссылки после linkedin.com/in/
@@ -1060,30 +1107,47 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
 </script>
 <script>
 /* =====================================================================
-   АШЫҚ ЧАТ: кез келген адам аты-жөнімен жаза алады; «Нұрбек» атынан тек Telegram арқылы жазылады
+   АШЫҚ ЧАТ: жазу үшін Telegram арқылы кіру керек, ат Telegram-нан расталып келеді
+   TG_BOT: ботыңыздың username-і (@-сыз), мысалы "nurbek_site_bot"
    ===================================================================== */
 (() => {
+  const TG_BOT = window.TG_BOT_NAME = "";
   const TR = {
-    kk:{navChat:"Чат",chatH:"Чат",chatP:"Кез келген нәрсені жазыңыз. Аты-жөніңіз барлығына көрінеді. Мен кірген кезде осында жауап беремін.",
-      chatName:"Атыңыз",chatMsg:"Хабарлама жазыңыз…",chatSend:"Жіберу",chatEmpty:"Әзірге хабарлама жоқ. Бірінші болып жазыңыз.",
-      chatNote:"Хабарламалар барлығына көрінеді. Жеке деректеріңізді жазбаңыз.",chatNeedName:"Алдымен атыңызды жазыңыз.",chatNeedMsg:"Хабарлама бос.",
-      chatBadName:"Бұл атты қолдануға болмайды, басқа ат жазыңыз.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз."},
-    ru:{navChat:"Чат",chatH:"Чат",chatP:"Пишите что угодно. Ваше имя видно всем. Когда я захожу, отвечаю здесь.",
-      chatName:"Ваше имя",chatMsg:"Напишите сообщение…",chatSend:"Отправить",chatEmpty:"Пока нет сообщений. Напишите первым.",
-      chatNote:"Сообщения видны всем. Не пишите личные данные.",chatNeedName:"Сначала введите имя.",chatNeedMsg:"Сообщение пустое.",
-      chatBadName:"Это имя использовать нельзя, выберите другое.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже."},
-    en:{navChat:"Chat",chatH:"Chat",chatP:"Write anything. Your name is visible to everyone. When I’m around, I reply here.",
-      chatName:"Your name",chatMsg:"Write a message…",chatSend:"Send",chatEmpty:"No messages yet. Be the first to write.",
-      chatNote:"Messages are public. Please don’t share personal data.",chatNeedName:"Enter your name first.",chatNeedMsg:"The message is empty.",
-      chatBadName:"That name can’t be used, please pick another.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later."}
+    kk:{navChat:"Чат",chatH:"Чат",chatP:"Жазу үшін Telegram арқылы кіресіз: аты-жөніңіз бен username-іңіз барлығына көрінеді. Мен кірген кезде осында жауап беремін.",
+      chatLoginP:"Чатқа жазу үшін Telegram арқылы кіріңіз. Менің сайтыма құпия сөзіңіз берілмейді.",chatMsg:"Хабарлама жазыңыз…",chatSend:"Жіберу",chatEmpty:"Әзірге хабарлама жоқ.",
+      chatNote:"Хабарламалар мен атыңыз барлығына көрінеді. Жеке деректеріңізді жазбаңыз.",chatWho:"Сіз:",chatOut:"Шығу",chatNeedMsg:"Хабарлама бос.",
+      chatRelogin:"Кіру мерзімі өтті. Қайта кіріңіз.",chatBan:"Сізге чатқа жазуға рұқсат жоқ.",chatRate:"Тым жиі. Бірнеше секунд күтіңіз.",chatOff:"Чат әлі қосылмаған.",chatErr:"Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",chatLoadErr:"Чат жүктелмеді. Біраздан кейін қайта көріңіз."},
+    ru:{navChat:"Чат",chatH:"Чат",chatP:"Чтобы писать, войдите через Telegram: ваше имя и username видны всем. Когда я захожу, отвечаю здесь.",
+      chatLoginP:"Войдите через Telegram, чтобы писать в чат. Пароль мне не передаётся.",chatMsg:"Напишите сообщение…",chatSend:"Отправить",chatEmpty:"Пока нет сообщений.",
+      chatNote:"Сообщения и ваше имя видны всем. Не пишите личные данные.",chatWho:"Вы:",chatOut:"Выйти",chatNeedMsg:"Сообщение пустое.",
+      chatRelogin:"Срок входа истёк. Войдите снова.",chatBan:"Вам нельзя писать в чат.",chatRate:"Слишком часто. Подождите несколько секунд.",chatOff:"Чат пока не подключён.",chatErr:"Не отправилось. Проверьте интернет и попробуйте ещё раз.",chatLoadErr:"Чат не загрузился. Попробуйте позже."},
+    en:{navChat:"Chat",chatH:"Chat",chatP:"Sign in with Telegram to write: your name and username are visible to everyone. When I’m around, I reply here.",
+      chatLoginP:"Sign in with Telegram to write in the chat. No password is shared with me.",chatMsg:"Write a message…",chatSend:"Send",chatEmpty:"No messages yet.",
+      chatNote:"Messages and your name are public. Please don’t share personal data.",chatWho:"You:",chatOut:"Sign out",chatNeedMsg:"The message is empty.",
+      chatRelogin:"Your sign-in expired. Please sign in again.",chatBan:"You can’t write in the chat.",chatRate:"Too fast. Wait a few seconds.",chatOff:"Chat isn’t switched on yet.",chatErr:"Not sent. Check your connection and try again.",chatLoadErr:"Couldn’t load the chat. Try again later."}
   };
   Object.keys(TR).forEach(k => Object.assign(T[k], TR[k]));
   const API = (window.NOTIFY_URL || "").replace(/\/$/, "");
-  const log = document.getElementById("chatLog"), form = document.getElementById("chatForm"), nameIn = document.getElementById("chatName"),
-        msgIn = document.getElementById("chatMsg"), send = document.getElementById("chatSend"), status = document.getElementById("chatStatus");
+  const $ = id => document.getElementById(id);
+  const log = $("chatLog"), form = $("chatForm"), msgIn = $("chatMsg"), send = $("chatSend"), status = $("chatStatus"),
+        loginBox = $("chatLogin"), who = $("chatWho"), whoName = $("chatWhoName"), widget = $("chatWidget");
   const L = () => T[document.documentElement.lang] || T.kk;
   const say = (k, err) => { status.textContent = k ? L()[k] : ""; status.classList.toggle("err", !!err); };
-  try { nameIn.value = localStorage.getItem("chatName") || ""; } catch (x) {}
+  /* Telegram қайтарған токен адрес жолағында (#tg=...) келеді */
+  const takeHash = () => { try { const m = location.hash.match(/^#tg=([\w.-]+)/); if (m) { localStorage.setItem("chatTok", m[1]); history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { view(); $("chat").scrollIntoView(); }, 300); } } catch (x) {} };
+  const getTok = () => { try { return localStorage.getItem("chatTok") || ""; } catch (x) { return ""; } };
+  const info = () => { try { const b = getTok().split(".")[0].replace(/-/g, "+").replace(/_/g, "/"); const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)))); return j.exp > Date.now() ? j : null; } catch (x) { return null; } };
+  let widgetOn = false;
+  function view() {
+    const me = API && TG_BOT ? info() : null;
+    form.hidden = !me; who.hidden = !me; loginBox.hidden = !!me || !API || !TG_BOT;
+    if (me) whoName.textContent = L().chatWho + " " + me.n + (me.u ? " (@" + me.u + ")" : "");
+    if (!me && API && TG_BOT && !widgetOn) {
+      widgetOn = true; const sc = document.createElement("script"); sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
+      sc.setAttribute("data-telegram-login", TG_BOT); sc.setAttribute("data-size", "large"); sc.setAttribute("data-radius", "10"); sc.setAttribute("data-auth-url", API + "/auth"); widget.appendChild(sc);
+    }
+  }
+  $("chatOut").addEventListener("click", () => { try { localStorage.removeItem("chatTok"); } catch (x) {} view(); say(""); });
   let sig = "", failed = 0;
   const hhmm = t => new Date(t).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
   function draw(list) {
@@ -1091,11 +1155,11 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     if (key === sig) return; sig = key;
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
     log.textContent = "";
-    if (!list.length) { const e = document.createElement("p"); e.className = "chat-empty"; e.dataset.t = "chatEmpty"; e.textContent = L().chatEmpty; log.appendChild(e); return; }
+    if (!list.length) { const e = document.createElement("p"); e.className = "chat-empty"; e.textContent = L().chatEmpty; log.appendChild(e); return; }
     list.forEach(m => {
       const d = document.createElement("div"); d.className = "cmsg" + (m.owner ? " own" : "");
       const b = document.createElement("b"); b.textContent = m.name;
-      const t = document.createElement("time"); t.textContent = hhmm(m.t);
+      const t = document.createElement("time"); t.textContent = (m.u && !m.owner ? "@" + m.u + " · " : "") + hhmm(m.t);
       const p = document.createElement("p"); p.textContent = m.text;
       const h = document.createElement("div"); h.append(b, t); d.append(h, p); log.appendChild(d);
     });
@@ -1106,21 +1170,21 @@ Object.assign(T.en,{navAnon:"Anonymous",anonH:"Anonymous message",
     try { const r = await fetch(API + "/chat"); const j = await r.json(); if (j.ok) { draw(j.messages); failed = 0; if (status.dataset.load) { say(""); delete status.dataset.load; } } else throw 0; }
     catch (x) { if (++failed === 3) { say("chatLoadErr", true); status.dataset.load = 1; } }
   }
-  if (!API) { say("chatOff", true); }
-  pull(); setInterval(pull, 5000); document.addEventListener("visibilitychange", pull);
-  document.addEventListener("langchange", () => { say(""); sig = ""; pull(); });
+  if (!API || !TG_BOT) say("chatOff", true);
+  takeHash(); window.addEventListener("hashchange", takeHash);
+  view(); pull(); setInterval(pull, 5000); document.addEventListener("visibilitychange", pull);
+  document.addEventListener("langchange", () => { say(!API || !TG_BOT ? "chatOff" : "", !API || !TG_BOT); sig = ""; view(); pull(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const name = nameIn.value.trim(), text = msgIn.value.trim();
-    if (!API) { say("chatOff", true); return; }
-    if (!name) { say("chatNeedName", true); nameIn.focus(); return; }
+    const text = msgIn.value.trim();
     if (!text) { say("chatNeedMsg", true); msgIn.focus(); return; }
     send.disabled = true; say("");
     try {
-      const r = await fetch(API + "/chat", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({name, text})});
+      const r = await fetch(API + "/chat", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify({token:getTok(), text})});
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { try { localStorage.setItem("chatName", name); } catch (x) {} msgIn.value = ""; sig = ""; await pull(); log.scrollTop = log.scrollHeight; msgIn.focus(); }
-      else if (j.error === "name") say("chatBadName", true);
+      if (r.ok && j.ok) { msgIn.value = ""; sig = ""; await pull(); log.scrollTop = log.scrollHeight; msgIn.focus(); }
+      else if (j.error === "auth") { try { localStorage.removeItem("chatTok"); } catch (x) {} view(); say("chatRelogin", true); }
+      else if (j.error === "ban") say("chatBan", true);
       else if (j.error === "rate" || r.status === 429) say("chatRate", true);
       else if (j.error === "kv") say("chatOff", true);
       else say("chatErr", true);
@@ -2207,6 +2271,189 @@ document.fonts && document.fonts.ready.then(() => { if (!running) draw(); });
   setTimeout(() => Avatar.wave(), 600);
 })();
 
+</script>
+<script>
+/* =====================================================================
+   ФОН: жұлдызды аспан, тұмандық және ұшатын ғарыш кемелері
+   ===================================================================== */
+(() => {
+  const cv = document.getElementById("space"), c = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, stars = [], bg = null, ships = [], streaks = [];
+  let nextShip = 1500, nextStreak = 5000, last = 0, clock = 0;
+  const R = (a, b) => a + Math.random() * (b - a);
+  const TINT = ["255,255,255", "255,255,255", "255,255,255", "255,228,190", "190,230,245"];
+
+  function sprite(w, h, draw) { const o = document.createElement("canvas"); o.width = w * dpr; o.height = h * dpr; const g = o.getContext("2d"); g.scale(dpr, dpr); draw(g, w, h); return o; }
+  function build() {
+    // тұмандық (бір рет салынады)
+    bg = sprite(W, H, (g, w, h) => {
+      let r = g.createRadialGradient(w * .12, h * .86, 0, w * .12, h * .86, Math.max(w, h) * .62);
+      r.addColorStop(0, "rgba(91,192,204,.10)"); r.addColorStop(1, "rgba(91,192,204,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h);
+      r = g.createRadialGradient(w * .92, h * .1, 0, w * .92, h * .1, Math.max(w, h) * .55);
+      r.addColorStop(0, "rgba(233,162,59,.08)"); r.addColorStop(1, "rgba(233,162,59,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h);
+    });
+  }
+  function seed() {
+    const n = Math.min(W < 700 ? 110 : 240, Math.round(W * H / 5600));
+    stars = Array.from({length: n}, () => { const z = Math.random() ** 1.6; return {x: R(0, W), y: R(0, H), z, r: .35 + z * 1.15, a: .22 + z * .6, ph: R(0, 6.28), sp: R(.5, 1.9), t: TINT[(Math.random() * TINT.length) | 0]}; });
+  }
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed(); build(); if (reduce) frame(0);
+  }
+
+  /* ---- кемелер ---- */
+  function fighter(g, flame) {
+    g.beginPath(); g.moveTo(24, 0); g.lineTo(6, -4); g.lineTo(-6, -5); g.lineTo(-10, -14); g.lineTo(-16, -14); g.lineTo(-13, -4); g.lineTo(-18, -3);
+    g.lineTo(-18, 3); g.lineTo(-13, 4); g.lineTo(-16, 14); g.lineTo(-10, 14); g.lineTo(-6, 5); g.lineTo(6, 4); g.closePath();
+    const b = g.createLinearGradient(0, -14, 0, 14); b.addColorStop(0, "#52627a"); b.addColorStop(.5, "#2e3a4a"); b.addColorStop(1, "#202935");
+    g.fillStyle = b; g.fill(); g.strokeStyle = "rgba(190,210,230,.4)"; g.lineWidth = .8; g.stroke();
+    g.fillStyle = "rgba(91,192,204,.9)"; g.beginPath(); g.ellipse(9, 0, 4.5, 1.8, 0, 0, 7); g.fill();
+    g.strokeStyle = "rgba(233,162,59,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(-8, -9); g.lineTo(-14, -9); g.moveTo(-8, 9); g.lineTo(-14, 9); g.stroke();
+    jet(g, -18, 0, 2.4, flame);
+  }
+  function cruiser(g, flame) {
+    g.beginPath(); g.moveTo(30, 0); g.bezierCurveTo(26, -8, 18, -9, 8, -9); g.lineTo(-20, -9); g.lineTo(-25, -6); g.lineTo(-25, 6); g.lineTo(-20, 9); g.lineTo(8, 9); g.bezierCurveTo(18, 9, 26, 8, 30, 0); g.closePath();
+    const b = g.createLinearGradient(0, -9, 0, 9); b.addColorStop(0, "#5a6b7f"); b.addColorStop(.55, "#34404f"); b.addColorStop(1, "#242d3a");
+    g.fillStyle = b; g.fill(); g.strokeStyle = "rgba(190,210,230,.4)"; g.lineWidth = .8; g.stroke();
+    [[-6, -9, -16, -19, -21, -19, -17, -9], [-6, 9, -16, 19, -21, 19, -17, 9]].forEach(f => { g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(f[2], f[3]); g.lineTo(f[4], f[5]); g.lineTo(f[6], f[7]); g.closePath(); g.fillStyle = "#2a3441"; g.fill(); g.stroke(); });
+    g.fillStyle = "rgba(233,162,59,.95)"; [16, 10, 4, -2].forEach(x => { g.beginPath(); g.arc(x, -1, 1.5, 0, 7); g.fill(); });
+    g.fillStyle = "rgba(91,192,204,.9)"; g.beginPath(); g.ellipse(23, -1.5, 3, 1.5, 0, 0, 7); g.fill();
+    jet(g, -25, -4, 2, flame); jet(g, -25, 4, 2, flame);
+  }
+  function jet(g, x, y, w, f) {
+    const len = 12 + f * 10, k = g.createLinearGradient(x, 0, x - len, 0);
+    k.addColorStop(0, "rgba(255,236,190,.95)"); k.addColorStop(.35, "rgba(233,162,59,.75)"); k.addColorStop(1, "rgba(233,162,59,0)");
+    g.fillStyle = k; g.beginPath(); g.moveTo(x, y - w); g.lineTo(x - len, y); g.lineTo(x, y + w); g.closePath(); g.fill();
+  }
+  function spawnShip() {
+    const ltr = Math.random() < .5, big = Math.random(), scale = .75 + big * .8, dur = 34000 - big * 12000;
+    const y0 = R(H * .12, H * .88), ang = R(-.22, .22), dx = (W + 160) * (ltr ? 1 : -1);
+    ships.push({kind: Math.random() < .55 ? fighter : cruiser, x0: ltr ? -80 : W + 80, y0, dx, dy: Math.tan(ang) * Math.abs(dx), ang: ltr ? ang : Math.PI + ang, ltr, scale, dur, t: 0, ph: R(0, 6.28), a: .5 + big * .38});
+  }
+  function spawnStreak() { const ltr = Math.random() < .5; streaks.push({x: R(W * .1, W * .9), y: R(0, H * .45), vx: (ltr ? 1 : -1) * R(520, 820), vy: R(220, 380), life: 0, max: R(520, 820)}); }
+
+  function frame(now) {
+    const dt = Math.min(60, now - last || 16); last = now; clock += dt;
+    c.clearRect(0, 0, W, H);
+    const sy = window.scrollY || 0;
+    c.drawImage(bg, 0, 0, W, H);
+    // жұлдыздар
+    for (const s of stars) {
+      const y = (((s.y - sy * s.z * .22) % H) + H) % H;
+      const tw = reduce ? 1 : .72 + .28 * Math.sin(clock * .001 * s.sp + s.ph);
+      c.fillStyle = `rgba(${s.t},${(s.a * tw).toFixed(3)})`;
+      c.beginPath(); c.arc(s.x, y, s.r, 0, 7); c.fill();
+    }
+    if (reduce) return;
+    // құйрықты жұлдыздар
+    for (let i = streaks.length - 1; i >= 0; i--) {
+      const m = streaks[i]; m.life += dt; const k = m.life / m.max; if (k >= 1) { streaks.splice(i, 1); continue; }
+      m.x += m.vx * dt / 1000; m.y += m.vy * dt / 1000;
+      const L = 90, n = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / n * L, ty = m.y - m.vy / n * L;
+      const g = c.createLinearGradient(m.x, m.y, tx, ty); const al = Math.sin(k * Math.PI);
+      g.addColorStop(0, `rgba(255,255,255,${.9 * al})`); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.strokeStyle = g; c.lineWidth = 1.4; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(tx, ty); c.stroke();
+    }
+    // кемелер
+    for (let i = ships.length - 1; i >= 0; i--) {
+      const sh = ships[i]; sh.t += dt; const k = sh.t / sh.dur; if (k >= 1) { ships.splice(i, 1); continue; }
+      const x = sh.x0 + sh.dx * k, y = sh.y0 + sh.dy * k * (sh.ltr ? 1 : -1);
+      const fade = Math.min(1, k * 12, (1 - k) * 12);
+      c.save(); c.translate(x, y); c.rotate(sh.ang); if (!sh.ltr) c.scale(1, -1); c.scale(sh.scale, sh.scale);
+      c.globalAlpha = sh.a * fade;
+      sh.kind(c, .5 + .5 * Math.sin(clock * .03 + sh.ph));
+      c.restore();
+    }
+    if (document.hidden) return;
+    if ((nextShip -= dt) <= 0 && ships.length < 2) { spawnShip(); nextShip = R(14000, 26000); }
+    if ((nextStreak -= dt) <= 0) { spawnStreak(); nextStreak = R(6000, 15000); }
+  }
+  function loop(now) { frame(now); requestAnimationFrame(loop); }
+  resize(); addEventListener("resize", () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+  if (!reduce) requestAnimationFrame(loop);
+})();
+
+/* =====================================================================
+   ГАЛЕРЕЯ: Telegram-арнадағы суреттер (Worker /gallery арқылы)
+   Арна сілтемесі сайтта көрсетілмейді: «Арнаға кіру» батырмасы ботқа апарады (TG_BOT толтырылса)
+   ===================================================================== */
+(() => {
+    const TR = {
+    kk:{navGal:"Галерея",galH:"Галерея",galP:"Telegram-арнамдағы суреттер, жаңадан ескіге қарай.",galPrev:"Алдыңғы",galNext:"Келесі",galOpen:"Арнаға кіру (бот сілтеме береді)",galNew:"Жаңасы бірінші",galOld:"Ескісі бірінші",galPlay:"Автоойнату",galStop:"Тоқтату",galOf:"из",galMore:"Тағы жүктеу",galEmpty:"Суреттер жүктелмеді."},
+    ru:{navGal:"Галерея",galH:"Галерея",galP:"Фото из моего Telegram-канала, сначала новые.",galPrev:"Назад",galNext:"Вперёд",galOpen:"Перейти в канал (ссылку даст бот)",galNew:"Сначала новые",galOld:"Сначала старые",galPlay:"Автопоказ",galStop:"Остановить",galOf:"из",galMore:"Загрузить ещё",galEmpty:"Не удалось загрузить фото."},
+    en:{navGal:"Gallery",galH:"Gallery",galP:"Photos from my Telegram channel, newest first.",galPrev:"Previous",galNext:"Next",galOpen:"Join the channel (the bot sends the link)",galNew:"Newest first",galOld:"Oldest first",galPlay:"Slideshow",galStop:"Stop",galOf:"of",galMore:"Load more",galEmpty:"Couldn’t load the photos."}
+  };
+  TR.kk.galOf = "/";TR.ru.galOf = "из";
+  Object.keys(TR).forEach(k => Object.assign(T[k], TR[k]));
+  const API = (window.NOTIFY_URL || "").replace(/\/$/, "");
+  const $ = id => document.getElementById(id);
+  const sec = $("gallery"), stage = $("galStage"), cap = $("galCap"), count = $("galCount"), link = $("galLink"),
+        th = $("galTh"), prev = $("galPrev"), next = $("galNext"), sortB = $("galSort"), playB = $("galPlay");
+  const L = () => T[document.documentElement.lang] || T.kk;
+  let photos = [], cur = 0, newestFirst = true, timer = null, nextCursor = null, loading = false, img = null, empty = null;
+  const proxy = u => API + "/img?u=" + encodeURIComponent(u);
+  const order = () => newestFirst ? photos.slice().sort((a, b) => b.id - a.id) : photos.slice().sort((a, b) => a.id - b.id);
+  function setSrc(el, u) { el.onerror = () => { if (!el.dataset.px) { el.dataset.px = "1"; el.src = proxy(u); } }; el.src = u; }
+  function labels() {
+    sortB.textContent = newestFirst ? L().galNew : L().galOld;
+    playB.textContent = timer ? L().galStop : L().galPlay;
+    link.textContent = L().galOpen;
+    prev.setAttribute("aria-label", L().galPrev); next.setAttribute("aria-label", L().galNext);
+  }
+  function show(i) {
+    const list = order(); if (!list.length) return;
+    cur = (i + list.length) % list.length; const p = list[cur];
+    if (!img) { img = document.createElement("img"); img.alt = ""; img.decoding = "async"; stage.insertBefore(img, stage.firstChild); }
+    img.removeAttribute("data-px"); setSrc(img, p.url);
+    img.alt = p.text || "";
+    cap.textContent = p.text || "";
+    count.textContent = (cur + 1) + " " + L().galOf + " " + list.length + (nextCursor ? "+" : "");
+    if (window.TG_BOT_NAME) { link.href = "https://t.me/" + window.TG_BOT_NAME + "?start=channel"; link.hidden = false; }
+    [...th.children].forEach((b, j) => b.setAttribute("aria-current", j === cur ? "true" : "false"));
+    const a = th.children[cur]; if (a) th.scrollTo({left: a.offsetLeft - th.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth"});
+    if (cur >= list.length - 2 && nextCursor) more();
+    const nx = list[(cur + 1) % list.length]; if (nx) { const pre = new Image(); pre.src = nx.url; }
+  }
+  function thumbs() {
+    th.replaceChildren();
+    order().forEach((p, j) => {
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", String(j + 1));
+      const t = document.createElement("img"); t.loading = "lazy"; t.alt = ""; setSrc(t, p.url); b.appendChild(t);
+      b.onclick = () => { show(j); stop(); }; th.appendChild(b);
+    });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; labels(); } }
+  function start() { if (timer) return; timer = setInterval(() => { if (!document.hidden) show(cur + 1); }, 4500); labels(); }
+  async function more() {
+    if (loading || !nextCursor) return; loading = true;
+    try {
+      const r = await fetch(API + "/gallery?before=" + nextCursor); const j = await r.json();
+      if (j.ok) { const have = new Set(photos.map(p => p.id)); j.photos.forEach(p => have.has(p.id) || photos.push(p)); nextCursor = j.next && j.photos.length ? j.next : null; thumbs(); show(cur); }
+      else nextCursor = null;
+    } catch (x) { nextCursor = null; } finally { loading = false; }
+  }
+  async function init() {
+    if (!API) return;
+    try {
+      const r = await fetch(API + "/gallery"); const j = await r.json();
+      if (!j.ok || !j.photos.length) return;
+      photos = j.photos; nextCursor = j.next; sec.hidden = false; labels(); thumbs(); show(0); start();
+    } catch (x) { /* арна жүктелмесе, бөлім жасырын қалады */ }
+  }
+  prev.onclick = () => { stop(); show(cur - 1); };
+  next.onclick = () => { stop(); show(cur + 1); };
+  sortB.onclick = () => { newestFirst = !newestFirst; labels(); thumbs(); show(0); };
+  playB.onclick = () => timer ? stop() : start();
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { stop(); show(cur - 1); } if (e.key === "ArrowRight") { stop(); show(cur + 1); } });
+  let sx = 0; stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
+  stage.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) { stop(); show(cur + (d < 0 ? 1 : -1)); } }, {passive:true});
+  document.addEventListener("langchange", () => { labels(); if (photos.length) show(cur); });
+  init();
+})();
 </script>
 </body>
 </html>
